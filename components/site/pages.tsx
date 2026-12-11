@@ -6,7 +6,7 @@ import { clientsPage, conceptHref, glitchImages, imageFile, videoFor, videoSrc }
 import { WaitlistForm } from "./concept-forms";
 import { CrtVideo } from "./crt-video";
 import { GlitchReel } from "./glitch-reel";
-import { ClientCards, ProductCard, ProfileCard, SkyBlock, StoreLinks, Vault } from "./parts";
+import { ClientCards, LinkedInButton, ProductCard, ProfileCard, SkyBlock, StoreLinks, Vault } from "./parts";
 import { iconFor, PixelIcon } from "./pixel-icon";
 import { Trailer } from "./trailer";
 import { AttractShell, BookBand, external, Kicker, NewTab, PxHeading, type AttractSection } from "./site-shell";
@@ -205,14 +205,13 @@ export function AttractLabPage({ demo }: { demo: DemoContent }) {
 
 /**
  * About: the one player. With the founder's bio, "Meet the founder" is the page's
- * h1 and the 1UP card comes first, with the link to the clients at the bottom of the card.
+ * h1 and the 1UP card comes first, with the LinkedIn button at the bottom of the card.
  */
 export function AttractAboutPage({ demo }: { demo: DemoContent }) {
-  const seeClients = (
-    <Link href={conceptHref(demo, clientsPage(demo))} className={linkClass}>
-      See who {demo.people?.[0]?.name.split(" ")[0] ?? demo.business.name} has built for
-      <span aria-hidden="true">&nbsp;→</span>
-    </Link>
+  const linkedIn = (
+    <div className="pt-2">
+      <LinkedInButton demo={demo} />
+    </div>
   );
   if (demo.concept?.bio?.length) {
     return (
@@ -222,7 +221,7 @@ export function AttractAboutPage({ demo }: { demo: DemoContent }) {
           <PxHeading as="h1" id="page-title" className="px-glow-magenta">
             {demo.about?.heading ?? "Meet the founder"}
           </PxHeading>
-          <ProfileCard demo={demo} headingLevel="h2" eager footer={seeClients} />
+          <ProfileCard demo={demo} headingLevel="h2" eager footer={linkedIn} />
         </section>
       </Page>
     );
@@ -235,7 +234,7 @@ export function AttractAboutPage({ demo }: { demo: DemoContent }) {
             {p}
           </p>
         ))}
-        <p>{seeClients}</p>
+        {linkedIn}
       </PageTop>
       <section aria-labelledby="player-title" className="border-y border-line bg-surface">
         <div className="mx-auto grid max-w-[75rem] gap-6 px-5 py-14 md:px-10">
