@@ -104,7 +104,8 @@ function AttractFooter({ demo }: { demo: DemoContent }) {
             ) : null}
           </li>
           {services
-            .filter((s) => s.store)
+            // An app with its own site (Glitch X) gets only the site link below; its App Store link would be redundant.
+            .filter((s) => s.store && !s.link)
             .map((s) => (
               <li key={s.title}>
                 <a href={s.store!.href} {...external} className={out}>
