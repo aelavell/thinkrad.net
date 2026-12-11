@@ -1,0 +1,504 @@
+/*
+  Attract Mode: the ThinkRad site design.
+  Colours come from the [data-site="attract"] block in tokens.css; nothing here has its own colour.
+  Motion is purposeful and short: blinking PRESS START, ticking counters, marquee-lit card hovers,
+  short scroll reveals. All of it stops under prefers-reduced-motion and is toned down on phones.
+  Scanlines and glow sit only over video and the hero, never over body text (except the
+  visitor's own Konami-code CRT mode).
+*/
+
+[data-site="attract"] {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, color-mix(in srgb, var(--neon-magenta) 14%, transparent), transparent 70%),
+    radial-gradient(50rem 28rem at 0% 10%, color-mix(in srgb, var(--neon-cyan) 10%, transparent), transparent 70%),
+    var(--bg);
+  background-repeat: no-repeat;
+  color: var(--text);
+}
+
+/* Pixel display type: headings and numbers only, never paragraphs. */
+.px {
+  /* The font variable is set on the site wrapper, so read it here, not through --font-pixel at :root. */
+  font-family: var(--font-press-start), ui-monospace, monospace;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.px-glow-magenta {
+  color: var(--neon-magenta);
+  text-shadow: var(--glow-magenta);
+}
+.px-glow-cyan {
+  color: var(--neon-cyan);
+  text-shadow: var(--glow-cyan);
+}
+
+/* ---------- Header: transparent over the hero, solid once you scroll ---------- */
+.attract-header {
+  transition:
+    background-color var(--duration-slow) var(--ease-out),
+    border-color var(--duration-slow) var(--ease-out),
+    backdrop-filter var(--duration-slow) var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+.attract-header[data-solid="true"] {
+  background-color: var(--header-solid);
+  border-bottom-color: var(--line);
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- The cabinet: a CRT screen in a neon bezel ---------- */
+.crt-bezel {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 0.75rem;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(135deg, var(--neon-magenta), var(--neon-cyan)) border-box;
+  border: 2px solid transparent;
+  box-shadow: var(--glow-magenta), var(--glow-cyan);
+}
+.crt-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - 0.5rem);
+  background: var(--bg);
+}
+.crt-screen > img,
+.crt-screen > picture > img,
+.crt-screen > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+/* Scanlines and a soft vignette, over the picture only. */
+.crt-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, var(--scanline) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, var(--scanline) 100%);
+}
+
+/* ---------- PRESS START ---------- */
+/* Off = hidden (not faded), so the words are always either fully readable or gone for a beat. */
+@keyframes attract-blink {
+  0%,
+  55% {
+    visibility: visible;
+  }
+  56%,
+  100% {
+    visibility: hidden;
+  }
+}
+.blink {
+  animation: attract-blink 1.1s steps(1, end) infinite;
+}
+.press-start:hover .blink,
+.press-start:focus-visible .blink {
+  animation: none;
+}
+
+/* ---------- Cards with marquee lights on hover ---------- */
+.marquee-card {
+  position: relative;
+  isolation: isolate;
+}
+.marquee-card::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: calc(var(--radius-lg) + 3px);
+  padding: 3px;
+  background: repeating-linear-gradient(90deg, var(--neon-magenta) 0 10px, transparent 10px 16px, var(--neon-cyan) 16px 26px, transparent 26px 32px);
+  background-size: 32px 100%;
+  -webkit-mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(black 0 0) content-box exclude,
+    linear-gradient(black 0 0);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+@keyframes attract-marquee {
+  to {
+    background-position: 32px 0;
+  }
+}
+.marquee-card:hover::before,
+.marquee-card:focus-within::before {
+  opacity: 1;
+  animation: attract-marquee 0.9s linear infinite;
+}
+
+/* ---------- Scroll reveals (only once the script has run, so nothing hides without it) ---------- */
+.attract-js [data-reveal] {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity 0.45s var(--ease-out),
+    transform 0.45s var(--ease-out);
+}
+.attract-js [data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Full CRT mode (the Konami code) ---------- */
+[data-crt="on"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, var(--scanline) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 60%, var(--scanline) 100%);
+  animation: attract-flicker 4s steps(2, end) infinite;
+}
+@keyframes attract-flicker {
+  0%,
+  92% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.85;
+  }
+}
+
+/* ---------- Glitch toy ---------- */
+.glitch-canvas {
+  touch-action: none;
+  cursor: crosshair;
+  image-rendering: pixelated;
+}
+
+
+/* ---------- Hero headline: live pixel text with the shader layer over it ---------- */
+/* The shader's canvas reaches past the headline: never let it widen the page. */
+[data-site="attract"] {
+  overflow-x: clip;
+}
+.attract-hero-type {
+  position: relative;
+}
+.attract-hero-shader {
+  position: absolute;
+  top: -48px;
+  left: -48px;
+  pointer-events: none;
+}
+
+/* ---------- The hero's one main button: bigger, filled pink, a slow arcade glow ---------- */
+.attract-cta {
+  min-height: 3.75rem;
+  padding-inline: 2rem;
+  font-size: var(--text-body);
+  box-shadow: var(--glow-magenta);
+}
+@keyframes attract-cta-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgb(255 62 201 / 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgb(255 62 201 / 0.7),
+      0 0 4px rgb(255 62 201 / 0.9);
+  }
+}
+.attract-cta {
+  animation: attract-cta-glow 2.6s ease-in-out infinite;
+}
+/* The hero's second button (Join the Discord): same height, cyan outline, no glow. */
+.attract-cta-alt {
+  min-height: 3.75rem;
+  padding-inline: 1.75rem;
+  font-size: var(--text-body);
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+/* Pixel icons in front of list items: decorative, drawn on a grid, never mistaken for links. */
+.px-icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+  color: var(--neon-cyan);
+  shape-rendering: crispEdges;
+}
+
+/* ---------- Client wall: equal tiles, A to Z, the logo leads ---------- */
+.aw-wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (min-width: 40rem) {
+  .aw-wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .aw-wall {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+.aw-wall > li {
+  display: flex;
+}
+.aw-tile {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.5rem 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+.aw-logo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 320 / 138;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+}
+.aw-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.aw-wordmark {
+  padding: 0.5rem;
+  text-align: center;
+  font-size: var(--text-small);
+  color: var(--neon-magenta);
+}
+.aw-name {
+  padding-inline: 0.25rem;
+  font-weight: 700;
+}
+.aw-reveal {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding-inline: 0.25rem;
+  font-size: var(--text-meta);
+  line-height: 1.4;
+}
+.aw-role {
+  color: var(--muted);
+}
+.aw-stack {
+  color: var(--neon-cyan);
+}
+.aw-tile:hover,
+.aw-tile:focus-visible {
+  border-color: var(--neon-magenta);
+  box-shadow: var(--glow-magenta);
+  transform: translateY(-2px);
+}
+/* Book a consult: the inline Calendly booking page (loads when scrolled near). */
+.calendly-box {
+  height: 41rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+@media (min-width: 48rem) {
+  .calendly-box {
+    height: 44rem;
+  }
+}
+
+/* Hero headline: the owner's chosen words in the second colour (cyan), with a cyan glow. */
+.hero-hl {
+  color: var(--neon-cyan);
+  text-shadow:
+    0 0 8px color-mix(in srgb, var(--neon-cyan) 55%, transparent),
+    0 0 2px color-mix(in srgb, var(--neon-cyan) 80%, transparent);
+}
+/* Sky's phone, beside its words: big enough to read, about as tall as the words on desktop. */
+.sky-phone {
+  width: min(100%, 17rem);
+}
+@media (min-width: 48rem) {
+  .sky-phone {
+    width: clamp(17rem, 27vw, 23rem);
+  }
+}
+
+/* The Lab: an app screenshot in a phone frame. */
+.phone-frame {
+  overflow: hidden;
+  border: 0.5rem solid var(--surface-2);
+  border-radius: 2rem;
+  outline: 1.5px solid var(--line-strong);
+  background: var(--bg);
+  box-shadow: var(--glow-cyan);
+}
+
+/* Work page: the whole client card is one link (the name's link, stretched over the card). */
+.aw-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+.aw-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.aw-card-link:focus-visible {
+  outline: none;
+}
+.aw-card:has(.aw-card-link) {
+  cursor: pointer;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+.aw-card:has(.aw-card-link:hover) {
+  border-color: var(--neon-magenta);
+  box-shadow: var(--glow-magenta);
+}
+.aw-card:has(.aw-card-link:focus-visible) {
+  outline: 3px solid var(--neon-cyan);
+  outline-offset: 3px;
+}
+/* The Work page's entry a wall tile links to lights up. */
+.aw-card:target {
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+/* ---------- 1UP: the founder's high-score profile card ---------- */
+.profile-card {
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(135deg, var(--neon-magenta), var(--neon-cyan)) border-box;
+  border: 2px solid transparent;
+}
+
+
+/* ---------- The hero reel: featured glitches, one after another, with a quick channel flip ---------- */
+.glitch-reel-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+.crt-screen > img.glitch-reel-frame,
+.crt-screen > picture > img.glitch-reel-frame {
+  position: absolute;
+}
+.glitch-reel-frame[data-on] {
+  opacity: 1;
+}
+@keyframes glitch-reel-flip {
+  0% {
+    opacity: 0.9;
+    transform: scaleY(0.02);
+  }
+  40% {
+    opacity: 0.6;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+}
+.glitch-reel-flip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-linear-gradient(to bottom, var(--text) 0 1px, transparent 1px 4px);
+  animation: glitch-reel-flip 0.35s steps(4, end) both;
+}
+
+/* ---------- Phones: toned down ---------- */
+@media (max-width: 40rem) {
+  .crt-bezel {
+    padding: 0.5rem;
+    box-shadow: var(--glow-magenta);
+  }
+  .attract-js [data-reveal] {
+    transform: translateY(0.5rem);
+  }
+  .blink {
+    animation-duration: 1.6s;
+  }
+  [data-crt="on"]::after {
+    animation: none;
+  }
+}
+
+/* ---------- Reduced motion: everything still, nothing hidden ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .glitch-reel-flip {
+    display: none;
+  }
+  .glitch-reel-frame {
+    transition: none;
+  }
+  .attract-cta,
+  .blink,
+  .marquee-card:hover::before,
+  .marquee-card:focus-within::before,
+  [data-crt="on"]::after {
+    animation: none;
+  }
+  .attract-js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .aw-tile,
+  .aw-reveal {
+    transition: none;
+  }
+  .aw-tile:hover,
+  .aw-tile:focus-visible {
+    transform: none;
+  }
+}
+
+/* The glitch toy's stand-in screen before its code loads, and the reel placeholder's static. */
+.glitch-standin {
+  background: linear-gradient(to bottom, var(--surface-2), var(--accent-soft) 60%, var(--bg));
+}
+.no-signal {
+  background-image: repeating-linear-gradient(to bottom, var(--surface) 0 2px, var(--surface-2) 2px 4px);
+}
+
+/* "Ways to work together": a slightly larger pixel icon beside each offer's name. */
+.px-icon-lg {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0;
+}

@@ -1,0 +1,548 @@
+{
+  "website": "https://thinkrad.net/",
+  "business": {
+    "name": "ThinkRad"
+  },
+  "trade": {
+    "value": "Apps and creative tech"
+  },
+  "hero": {
+    "headline": "ThinkRad builds apps and creative tech",
+    "intro": "Full-stack mobile products, graphics, XR, and AI-powered editors that most teams can't build themselves."
+  },
+  "email": {
+    "address": "allanlavell@thinkrad.net"
+  },
+  "services": {
+    "heading": "Select game",
+    "items": [
+      {
+        "title": "Glitch X",
+        "text": "Glitch X is a boutique psychedelic photo & video filtering tool, pushing the boundaries of what's possible with glitch effects on a phone. Available now on iOS, coming soon for Android.",
+        "image": "glitch-x-logo.webp",
+        "link": {
+          "href": "https://glitchx.app",
+          "label": "Visit glitchx.app"
+        },
+        "store": {
+          "href": "https://apps.apple.com/app/id6467765815",
+          "label": "Get Glitch X on the App Store"
+        }
+      },
+      {
+        "title": "Glitch Wizard",
+        "text": "Turn photos into glitched stills and animated GIFs, fine-tune them in the animation editor, and share them with the featured-glitch community. Independently published, and featured by Apple.",
+        "image": "glitch-wizard-logo.webp",
+        "store": {
+          "href": "https://apps.apple.com/app/id904640439",
+          "label": "Get Glitch Wizard on the App Store"
+        }
+      }
+    ]
+  },
+  "about": {
+    "heading": "Meet the founder",
+    "paragraphs": [
+      "ThinkRad is run by Allan Lavell, its founder and sole owner. Allan leads every project, from the first prototype to the store release, and brings in a trusted team when a project needs to grow."
+    ]
+  },
+  "people": [
+    {
+      "name": "Allan Lavell"
+    }
+  ],
+  "shown_at": {
+    "items": [
+      {
+        "name": "Bit Bazaar 2014"
+      },
+      {
+        "name": "#IncomingFax",
+        "link": {
+          "href": "https://www.youtube.com/watch?v=48eFGF3MHoQ",
+          "label": "Watch on YouTube"
+        }
+      },
+      {
+        "name": "GDC"
+      }
+    ]
+  },
+  "images": [
+    {
+      "file": "logo.webp",
+      "role": "logo",
+      "alt": "",
+      "width": 325,
+      "height": 163
+    },
+    {
+      "file": "product-1.webp",
+      "role": "product",
+      "alt": "SpaceRace in play: four players' coloured blocks race along a black-and-white track, with each player's score at the top",
+      "width": 504,
+      "height": 316
+    },
+    {
+      "file": "product-2.webp",
+      "role": "product",
+      "alt": "Glitch Wizard on an iPhone, turning a sunset photo into bright bands of glitched colour",
+      "width": 152,
+      "height": 316
+    },
+    {
+      "file": "glitch-wizard-logo.webp",
+      "role": "product",
+      "alt": "The Glitch Wizard logo: the name in pink letters beside a circular maze",
+      "width": 320,
+      "height": 138
+    },
+    {
+      "file": "glitch-x-logo.webp",
+      "role": "product",
+      "alt": "The Glitch X logo: the letters GX in white over streaks of pink and purple glitch art",
+      "width": 320,
+      "height": 138
+    },
+    {
+      "file": "client-mindsea.webp",
+      "role": "client",
+      "alt": "",
+      "width": 640,
+      "height": 276
+    },
+    {
+      "file": "client-vsco.webp",
+      "role": "client",
+      "alt": "",
+      "width": 320,
+      "height": 138
+    },
+    {
+      "file": "client-within.webp",
+      "role": "client",
+      "alt": "",
+      "width": 320,
+      "height": 138
+    },
+    {
+      "file": "client-arcturus.webp",
+      "role": "client",
+      "alt": "",
+      "width": 320,
+      "height": 138
+    },
+    {
+      "file": "client-hyperspektiv.webp",
+      "role": "client",
+      "alt": "",
+      "width": 320,
+      "height": 138
+    },
+    {
+      "file": "client-novonix.webp",
+      "role": "client",
+      "alt": "",
+      "width": 320,
+      "height": 138
+    },
+    {
+      "file": "client-hype-machine.webp",
+      "role": "client",
+      "alt": "",
+      "width": 320,
+      "height": 138
+    },
+    {
+      "file": "client-flymachine.webp",
+      "role": "client",
+      "alt": "",
+      "width": 320,
+      "height": 138
+    },
+    {
+      "file": "client-dalhousie.webp",
+      "role": "client",
+      "alt": "",
+      "width": 320,
+      "height": 138
+    },
+    {
+      "file": "client-shiftkey-labs.webp",
+      "role": "client",
+      "alt": "",
+      "width": 320,
+      "height": 138
+    },
+    {
+      "file": "allan-lavell.webp",
+      "role": "about",
+      "alt": "Allan Lavell DJing outdoors under a canopy, in a bucket hat, headphones and a bright tropical-print shirt, hands on the mixer",
+      "width": 480,
+      "height": 480
+    },
+    {
+      "file": "glitch-1.webp",
+      "role": "gallery",
+      "alt": "A black-and-white line drawing of two people kissing, one face hidden behind the other's dark hair",
+      "width": 256,
+      "height": 256,
+      "still": "glitch-1-still.webp"
+    },
+    {
+      "file": "glitch-2.webp",
+      "role": "gallery",
+      "alt": "A glowing, faceted shape hovering over a lake at sunset, its light mirrored in the water",
+      "width": 384,
+      "height": 384,
+      "still": "glitch-2-still.webp"
+    },
+    {
+      "file": "glitch-3.webp",
+      "role": "gallery",
+      "alt": "A hooded face turned bright cyan, with dark streaks running down it like melting paint",
+      "width": 384,
+      "height": 384,
+      "still": "glitch-3-still.webp"
+    },
+    {
+      "file": "glitch-5.webp",
+      "role": "gallery",
+      "alt": "A crowd of skulls and hooded figures in a black-and-white drawing, split into red and cyan fringes",
+      "width": 264,
+      "height": 384,
+      "still": "glitch-5-still.webp"
+    },
+    {
+      "file": "glitch-6.webp",
+      "role": "gallery",
+      "alt": "Rows of mirrored purple faces over green, repeated like a kaleidoscope",
+      "width": 768,
+      "height": 576
+    },
+    {
+      "file": "sky-today.webp",
+      "role": "product",
+      "alt": "Sky app Today screen with a daily note, tasks due today and tasks done",
+      "width": 440,
+      "height": 961
+    }
+  ],
+  "videos": [
+    {
+      "file": "spacerace.mp4",
+      "poster": "product-1.webp",
+      "for": "SpaceRace",
+      "summary": "About 17 seconds of SpaceRace, with no sound. Four players, shown at the top as Speed, Mission, Lawless and Yolo, race coloured blocks along a striped track through space. A \"YOLO MODE\" banner flashes up, and the round ends on a big blue portrait with the words \"Vincent Mission, 1 round out of 3\".",
+      "width": 504,
+      "height": 316
+    },
+    {
+      "file": "glitchwizard.mp4",
+      "poster": "product-2.webp",
+      "for": "Glitch Wizard",
+      "summary": "About 27 seconds of Glitch Wizard on an iPhone, with no sound. A sunset photo over the water is glitched again and again with effects named Soundbend, PNG and Blade: bright bands of colour, smeared pixels and a black-and-white split.",
+      "width": 152,
+      "height": 316
+    }
+  ],
+  "concept": {
+    "stats": [
+      {
+        "value": 20,
+        "label": "years in the industry"
+      },
+      {
+        "value": 10,
+        "suffix": "+",
+        "label": "products shipped"
+      },
+      {
+        "value": 10,
+        "suffix": "+",
+        "label": "clients"
+      },
+      {
+        "value": 3,
+        "label": "App Store features"
+      }
+    ],
+    "clients": [
+      {
+        "name": "MindSea",
+        "role": "Senior Consultant (current)",
+        "work": "Full-stack app development, payments feature",
+        "stack": [
+          "Expo",
+          "React Native",
+          "Supabase"
+        ],
+        "current": true,
+        "logo": "client-mindsea.webp",
+        "url": "https://mindsea.com"
+      },
+      {
+        "name": "Hyperspektiv",
+        "role": "Limited Partner",
+        "work": "AR graphics engine, UI/UX, releases",
+        "stack": [
+          "Swift",
+          "Metal",
+          "ARKit"
+        ],
+        "logo": "client-hyperspektiv.webp",
+        "url": "https://hyperspektiv.com"
+      },
+      {
+        "name": "Dalhousie University",
+        "role": "Lecturer",
+        "work": "CSCI 5193: Technology Innovation",
+        "stack": [
+          "React",
+          "Firebase"
+        ],
+        "logo": "client-dalhousie.webp",
+        "url": "https://dal.ca"
+      },
+      {
+        "name": "ShiftKey Labs",
+        "role": "Program Coordinator",
+        "work": "Curriculum, events, hackathons",
+        "stack": [
+          "React Native",
+          "Firebase"
+        ],
+        "logo": "client-shiftkey-labs.webp",
+        "url": "https://shiftkeylabs.ca"
+      },
+      {
+        "name": "Within",
+        "role": "Senior Software Engineer",
+        "work": "VR app fixes, native iOS plugins, XR R&D",
+        "stack": [
+          "Unity",
+          "C#",
+          "Objective-C"
+        ],
+        "logo": "client-within.webp",
+        "url": "https://with.in"
+      },
+      {
+        "name": "VSCO",
+        "role": "Consultant, Creator Tools",
+        "work": "Video editing features, integrating acquired technology",
+        "stack": [
+          "Swift",
+          "AVFoundation",
+          "CoreML"
+        ],
+        "logo": "client-vsco.webp",
+        "url": "https://vsco.co"
+      },
+      {
+        "name": "Hype Machine",
+        "role": "Consultant",
+        "work": "App debugging, UI, iOS deployment",
+        "stack": [
+          "Objective-C"
+        ],
+        "logo": "client-hype-machine.webp",
+        "url": "https://hypem.com"
+      },
+      {
+        "name": "Arcturus XR",
+        "role": "Senior Software Engineer",
+        "work": "HoloEdit UI re-architecture",
+        "stack": [
+          "C++",
+          "Qt"
+        ],
+        "logo": "client-arcturus.webp",
+        "url": "https://arcturus.studio"
+      },
+      {
+        "name": "Novonix",
+        "role": "Consultant, Data Solutions",
+        "work": "Data plotter design and rendering speed",
+        "stack": [
+          "Angular",
+          "Highcharts"
+        ],
+        "logo": "client-novonix.webp",
+        "url": "https://novonixgroup.com"
+      },
+      {
+        "name": "FlyMachine",
+        "role": "Consultant, Graphics",
+        "work": "Video filters, WebGL prototyping",
+        "stack": [
+          "React",
+          "WebGL"
+        ],
+        "logo": "client-flymachine.webp",
+        "url": "https://www.youtube.com/watch?v=sC37mhaFIhE"
+      }
+    ],
+    "pillars": [
+      {
+        "title": "Product builds",
+        "text": "Full-stack mobile apps built with Expo React Native and Supabase: one codebase for iOS and Android.",
+        "points": [
+          "Sign-in and accounts",
+          "Payments",
+          "Real-time features",
+          "iOS, Android, Web, Mac, Linux, Windows from one codebase"
+        ],
+        "proof": [
+          "MindSea",
+          "Glitch X"
+        ]
+      },
+      {
+        "title": "Creative tech",
+        "text": "The hard visual parts: graphics engines in Metal and GLSL, video filters and editing, and AR/XR.",
+        "points": [
+          "Graphics engines (Metal, GLSL)",
+          "Video filters and editing",
+          "AR/XR"
+        ],
+        "proof": [
+          "VSCO",
+          "Within",
+          "Arcturus",
+          "Hyperspektiv",
+          "FlyMachine",
+          "Glitch Wizard"
+        ]
+      },
+      {
+        "title": "Education",
+        "text": "Teaching people to build: workshops, courses and hackathons on modern app development and AI-assisted coding.",
+        "points": [
+          "Team workshops and training",
+          "Courses and curriculum design",
+          "Hackathons and startup programs",
+          "Mentorship for new developers"
+        ],
+        "proof": [
+          "Dalhousie University",
+          "ShiftKey Labs"
+        ]
+      }
+    ],
+    "offers": [
+      {
+        "title": "Full-stack app builds",
+        "text": "Expo + Supabase apps, from first screen to both app stores."
+      },
+      {
+        "title": "Graphics and video engines",
+        "text": "Engine work in Metal, GLSL and AVFoundation: filters, effects and editing."
+      },
+      {
+        "title": "XR prototyping",
+        "text": "Try an AR or XR idea in a working prototype before you commit to it."
+      },
+      {
+        "title": "Technical rescue",
+        "text": "A troubled app diagnosed and fixed, so it ships and stays up."
+      }
+    ],
+    "products": {
+      "Glitch Wizard": {
+        "kicker": "The original glitch-art app",
+        "badge": "Featured by Apple",
+        "features": [
+          "Glitched stills and animated GIFs",
+          "An animation editor",
+          "A featured-glitch community",
+          "Independently published"
+        ]
+      },
+      "Glitch X": {
+        "kicker": "Psychedelic photo & video filters",
+        "features": [
+          "A boutique psychedelic photo & video filtering tool",
+          "Glitch effects pushed to the limit, on a phone",
+          "Available now on iOS",
+          "Coming soon for Android"
+        ]
+      }
+    },
+    "lab": {
+      "title": "Sky",
+      "text": "Sky is a local-first command center for writing, planning, and coding — synced between phone and laptop. One workspace holds everything from quick notes to a full book, day-to-day tasks and code, with AI that edits alongside the user. Everything is end-to-end encrypted: Sky's servers store and forward only data they can't read.",
+      "image": "sky-today.webp"
+    },
+    "vault": {
+      "title": "SpaceRace",
+      "year": "2014"
+    },
+    "consult": {
+      "deliver_to": "allanlavell@thinkrad.net",
+      "options": [
+        {
+          "kind": "free",
+          "title": "Intro call",
+          "text": "A free 20-30 minute call about what you're building and whether ThinkRad is the right fit."
+        },
+        {
+          "kind": "paid",
+          "title": "Technical audit or prototype sprint",
+          "text": "A paid technical audit of an existing app, or a one-week prototype sprint to test an idea."
+        }
+      ]
+    },
+    "redirects": {
+      "spacerace": "lab",
+      "work": "clients",
+      "glitchwizard": "products",
+      "glitchx": "products"
+    },
+    "bio": [
+      "Allan Lavell is a creative technologist from Halifax, NS, Canada. Always fascinated by computers, he began programming at the age of 11. When he was 16, he met his programming mentor, Dr. Christian Blouin, who taught him Python, and it was off to the races. 4 years later, while studying Computer Science x Mathematics at Dalhousie University, he helped found Twisted Oak Studios, taking on iOS and Unity development work and leading teams. When the Twisted Oak group parted ways, he founded ThinkRad, and released Glitch Wizard.",
+      "In 2014, he met Boreta from The Glitch Mob, and together they created Hyperspektiv. Then he worked at the original high-profile XR company, Within, in Los Angeles. He moved back to Halifax, and taught at Dalhousie University and ran the ShiftKey Academy UP program at ShiftKey Labs. In 2025, he connected with MindSea, serving as a senior consultant for 4 products and counting."
+    ],
+    "based_in": "Halifax, NS",
+    "mailing_address": "1300-1969 Upper Water St., PO Box 730, Halifax, NS, Canada, B3J 2V1",
+    "currency": "CAD",
+    "links": {
+      "calendly": {
+        "href": "https://calendly.com/alavell/sync",
+        "label": "Pick a time on Calendly"
+      },
+      "linkedin": {
+        "href": "https://www.linkedin.com/in/allan-lavell",
+        "label": "LinkedIn"
+      },
+      "discord": {
+        "href": "https://discord.gg/ZSaAsJZTq",
+        "label": "Discord"
+      }
+    },
+    "trailer": {
+      "for": "Glitch Wizard",
+      "youtube_id": "brfIMK-GpmI",
+      "title": "Glitch Wizard trailer"
+    },
+    "glitches": [
+      "glitch-6.webp",
+      "glitch-5.webp",
+      "glitch-3.webp",
+      "glitch-1.webp",
+      "glitch-2.webp"
+    ],
+    "founded": "2014",
+    "headline_highlight": [
+      "apps",
+      "creative tech"
+    ],
+    "short_titles": true
+  },
+  "share_image": {
+    "file": "share.png",
+    "alt": "ThinkRad logo",
+    "width": 1200,
+    "height": 630
+  }
+}

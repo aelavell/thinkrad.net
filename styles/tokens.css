@@ -1,0 +1,198 @@
+/*
+  Design tokens: colour, type, spacing, radius, shadow and motion.
+  Components use these through Tailwind utilities (bg-surface, text-muted, rounded-control...)
+  or var(--...) in styles/components.css and styles/attract.css. The site's own colours are in the
+  [data-site="attract"] block at the end of this file.
+*/
+
+/* ---------- Colour: light (default) ---------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f1e8;            /* page: warm cream */
+  --surface: #fffdf8;       /* cards, sidebar, inputs */
+  --surface-2: #efe8db;     /* hover rows, sunken areas */
+  --text: #1b2925;          /* main text: deep spruce-black */
+  --muted: #4f5d58;         /* secondary text */
+  --line: #e2d9c9;          /* dividers and card edges (decorative) */
+  --line-strong: #737b75;   /* form control borders: 3:1 or more */
+  --accent: #1e5c4c;        /* spruce: primary buttons, selected */
+  --accent-hover: #174a3d;
+  --on-accent: #ffffff;     /* text on accent */
+  --accent-soft: #d9eae1;   /* sea-glass tint */
+  --accent-text: #1e5c4c;   /* accent used as text or icons */
+  --ok: #1e5c4c;
+  --ok-soft: #d9eae1;
+  --wait: #8c3b1f;          /* "needs you": rust */
+  --wait-soft: #f6ddcf;
+  --info: #1f4e79;          /* "in progress": harbour blue */
+  --info-soft: #dce7f2;
+  --danger: #a3262a;        /* errors */
+  --danger-soft: #f8dada;
+  --inverse: #1b2925;       /* toasts, tooltips */
+  --on-inverse: #f6f1e8;
+  --focus: #1e5c4c;         /* focus ring */
+  --scrim: rgb(27 41 37 / 0.55);
+  --elev-sm: 0 1px 2px rgb(27 41 37 / 0.06);
+  --elev-md: 0 1px 2px rgb(27 41 37 / 0.06), 0 12px 32px rgb(27 41 37 / 0.08);
+  --elev-lg: 0 2px 4px rgb(27 41 37 / 0.08), 0 24px 56px rgb(27 41 37 / 0.18);
+}
+
+/* ---------- Colour: dark ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1916;
+  --surface: #16231f;
+  --surface-2: #1d2d28;
+  --text: #eef0e9;
+  --muted: #a9b6b0;
+  --line: #2a3d37;
+  --line-strong: #768a82;
+  --accent: #86cdb2;
+  --accent-hover: #9fdac3;
+  --on-accent: #0f1916;
+  --accent-soft: #1f3a32;
+  --accent-text: #93d6bc;
+  --ok: #93d6bc;
+  --ok-soft: #1f3a32;
+  --wait: #f3ae8e;
+  --wait-soft: #3a2419;
+  --info: #9cc3ea;
+  --info-soft: #1b2c3d;
+  --danger: #f4a3a0;
+  --danger-soft: #3a1d1d;
+  --inverse: #eef0e9;
+  --on-inverse: #0f1916;
+  --focus: #93d6bc;
+  --scrim: rgb(0 0 0 / 0.65);
+  --elev-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --elev-md: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.35);
+  --elev-lg: 0 2px 4px rgb(0 0 0 / 0.45), 0 24px 56px rgb(0 0 0 / 0.55);
+}
+
+/* ---------- Type, spacing, radius, motion (same in both themes) ---------- */
+@theme {
+  /* Only token colours exist as utilities: no stray palette colours. */
+  --color-*: initial;
+
+  --font-sans: var(--font-figtree), "Figtree", system-ui, sans-serif;
+
+  /* Type scale (rem; 1rem = 16px). Body text never below 16px. */
+  --text-meta: 0.875rem;      /* 14: badges, dates, captions */
+  --text-meta--line-height: 1.4;
+  --text-small: 1rem;         /* 16: secondary text */
+  --text-small--line-height: 1.5;
+  --text-body: 1.0625rem;     /* 17: body */
+  --text-body--line-height: 1.6;
+  --text-lead: 1.25rem;       /* 20: intro paragraphs */
+  --text-lead--line-height: 1.5;
+  --text-title: 1.5rem;       /* 24: card and plan names */
+  --text-title--line-height: 1.25;
+  --text-h2: 1.875rem;        /* 30 */
+  --text-h2--line-height: 1.15;
+  --text-h1: 2.5rem;          /* 40: page titles, prices */
+  --text-h1--line-height: 1.05;
+  --text-greeting: clamp(2.25rem, 4.6vw, 3.75rem);
+  --text-greeting--line-height: 1.05;
+  --text-section: clamp(2.125rem, 4.4vw, 3.5rem); 
+  --text-section--line-height: 1.05;
+  --text-display: clamp(2.75rem, 7vw, 6.5rem);
+  --text-display--line-height: 1;
+
+  /* Spacing: Tailwind's 4px step (p-1 = 4px, p-4 = 16px, p-12 = 48px). */
+  --spacing: 0.25rem;
+
+  /* Radius */
+  --radius-sm: 0.5rem;        /* 8: checkbox, tags */
+  --radius-control: 0.75rem;  /* 12: inputs, nav items */
+  --radius-md: 1rem;          /* 16: inner panels */
+  --radius-lg: 1.5rem;        /* 24: cards, dialogs */
+  --radius-pill: 999px;       /* buttons, pills */
+
+  /* Motion: short and purposeful; all off with prefers-reduced-motion. */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
+  --duration-fast: 120ms;     /* hover, press */
+  --duration-base: 200ms;     /* toggles, tabs */
+  --duration-slow: 320ms;     /* dialogs, toasts */
+
+  /* Tap targets */
+  --tap: 3rem;                /* 48px minimum for buttons and nav */
+}
+
+/* Map the theme colours to Tailwind utilities (bg-surface, text-muted, border-line...). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-wait: var(--wait);
+  --color-wait-soft: var(--wait-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+  --color-focus: var(--focus);
+  --color-scrim: var(--scrim);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  /* Attract Mode neon (only defined inside [data-site="attract"]). */
+  --color-magenta: var(--neon-magenta);
+  --color-cyan: var(--neon-cyan);
+  --color-cyan-soft: var(--cyan-soft);
+  --shadow-sm: var(--elev-sm);
+  --shadow-md: var(--elev-md);
+  --shadow-lg: var(--elev-lg);
+}
+
+/* ---------- The ThinkRad look ("Attract Mode") ----------
+   An arcade cabinet's attract screen: near-black, two neon accents (hot magenta, electric cyan)
+   plus white. Dark only, whatever the visitor's theme. It replaces the site's colour tokens
+   inside [data-site="attract"], so shared components (fields, buttons) take the look too.
+   Colour contrast meets WCAG 2.2 AA for every text and background pair. */
+[data-site="attract"] {
+  color-scheme: dark;
+  --bg: #07060d;            /* cabinet black */
+  --surface: #120f1d;       /* cards, form panel */
+  --surface-2: #1c1830;     /* sunken areas, selected player */
+  --text: #ffffff;
+  --muted: #c4bfd6;
+  --line: #2d2842;
+  --line-strong: #8d86a6;   /* field borders: 3:1 or more */
+  --neon-magenta: #ff3ec9;
+  --neon-cyan: #2de2ff;
+  --accent: #ff3ec9;        /* magenta: main buttons */
+  --accent-hover: #ff70d9;
+  --on-accent: #07060d;
+  --accent-soft: #2b0f29;
+  --accent-text: #ff70d9;   /* magenta as text: links, kickers */
+  --cyan-soft: #0a2932;
+  --ok: #2de2ff;
+  --ok-soft: #0a2932;
+  --wait: #ffd36b;
+  --wait-soft: #33290f;
+  --info: #2de2ff;
+  --info-soft: #0a2932;
+  --danger: #ff9b9b;
+  --danger-soft: #3a1418;
+  --inverse: #ffffff;
+  --on-inverse: #07060d;
+  --focus: #2de2ff;         /* cyan focus ring, visible on every surface */
+  --scrim: rgb(7 6 13 / 0.7);
+  --glow-magenta: 0 0 18px rgb(255 62 201 / 0.45);
+  --glow-cyan: 0 0 18px rgb(45 226 255 / 0.4);
+  --scanline: rgb(0 0 0 / 0.32);
+  --header-solid: rgb(7 6 13 / 0.92);
+}
