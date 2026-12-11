@@ -47,11 +47,11 @@ export default function PrivacyPage() {
         <Part id="collect" title="What the forms collect">
           <ul className="grid list-disc gap-2 pl-5">
             <li>
-              <strong>Book a consult:</strong> your name, your email address, what you would like, what you are building, its stage, your timeline and
+              <strong>Book a consult:</strong> your first and last name, your email address, what you would like, what you are building, its stage, your timeline and
               your budget range.
             </li>
             <li>
-              <strong>{site.concept?.lab.title ?? "Waitlist"} waitlist:</strong> your email address, and a record of your consent: that you ticked the
+              <strong>{site.concept?.lab.title ?? "Waitlist"} waitlist:</strong> your first and last name, your email address, and a record of your consent: that you ticked the
               box, the exact wording beside it, which form it was, and the date and time.
             </li>
           </ul>

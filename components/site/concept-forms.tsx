@@ -87,6 +87,38 @@ function Traps({ prefix }: { prefix: string }) {
   );
 }
 
+/** First and last name, side by side on wider screens; both required. */
+function NameFields({
+  values,
+  errors,
+}: {
+  values?: { firstName: string; lastName: string };
+  errors: { firstName?: string; lastName?: string };
+}) {
+  return (
+    <div className="grid gap-5 sm:grid-cols-2">
+      <TextField
+        label="First name"
+        name={F.firstName}
+        autoComplete="given-name"
+        required
+        maxLength={60}
+        defaultValue={values?.firstName}
+        error={errors.firstName}
+      />
+      <TextField
+        label="Last name"
+        name={F.lastName}
+        autoComplete="family-name"
+        required
+        maxLength={60}
+        defaultValue={values?.lastName}
+        error={errors.lastName}
+      />
+    </div>
+  );
+}
+
 /** Focus the thank-you heading once sent, or the first field with a problem. */
 function useFocusAfter(status: string) {
   const done = useRef<HTMLHeadingElement>(null);
@@ -130,10 +162,11 @@ export function ConsultForm({ business, deliverTo, currency }: { business: strin
     deliver({
       form: "consult",
       to: deliverTo,
-      subject: `Consult request from ${v.name}`,
+      subject: `Consult request from ${v.firstName} ${v.lastName}`,
       replyTo: v.email,
       fields: [
-        ["Name", v.name],
+        ["First name", v.firstName],
+        ["Last name", v.lastName],
         ["Email", v.email],
         ["Wants", labelOf(OPTIONS, v.option)],
         ["Building", v.building],
@@ -162,20 +195,18 @@ export function ConsultForm({ business, deliverTo, currency }: { business: strin
   return (
     <form ref={form} onSubmit={onSubmit} className="grid gap-5" noValidate>
       <Problems count={Object.keys(errors).length} message={state.status === "error" ? state.message : undefined} />
-      <div className="grid gap-5 sm:grid-cols-2">
-        <TextField label="Your name" name={F.name} autoComplete="name" required maxLength={120} defaultValue={values?.name} error={errors.name} />
-        <TextField
-          label="Email address"
-          name={F.email}
-          type="email"
-          autoComplete="email"
-          inputMode="email"
-          required
-          maxLength={254}
-          defaultValue={values?.email}
-          error={errors.email}
-        />
-      </div>
+      <NameFields values={values} errors={errors} />
+      <TextField
+        label="Email address"
+        name={F.email}
+        type="email"
+        autoComplete="email"
+        inputMode="email"
+        required
+        maxLength={254}
+        defaultValue={values?.email}
+        error={errors.email}
+      />
       <SelectField label="What would you like?" name={F.option} required defaultValue={values?.option ?? ""} error={errors.option}>
         {options(OPTIONS)}
       </SelectField>
@@ -215,10 +246,12 @@ export function WaitlistForm({ business, contact, project, address }: { business
     deliver({
       form: "waitlist",
       to: contact,
-      subject: `${project} waitlist sign-up`,
+      subject: `${project} waitlist sign-up from ${v.firstName} ${v.lastName}`,
       replyTo: v.email,
       // The consent record: what was ticked, the exact wording shown, which form, and when.
       fields: [
+        ["First name", v.firstName],
+        ["Last name", v.lastName],
         ["Email", v.email],
         ["Consent", "Yes (box ticked)"],
         ["Consent wording", consentText],
@@ -246,6 +279,7 @@ export function WaitlistForm({ business, contact, project, address }: { business
   return (
     <form ref={form} onSubmit={onSubmit} className="grid gap-4" noValidate>
       <Problems count={Object.keys(errors).length} message={state.status === "error" ? state.message : undefined} />
+      <NameFields values={values} errors={errors} />
       <TextField
         label="Email address"
         name={F.email}

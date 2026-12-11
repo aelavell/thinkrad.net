@@ -13,7 +13,8 @@ export const CONCEPT_FORM_NAMES: Record<ConceptFormKind, string> = {
 /** Field names. `_gotcha` is a hidden spam trap that people never see (not named like a real field, so browser autofill leaves it empty), and `started_at` records when the form was opened. */
 export const conceptFields = {
   form: "form",
-  name: "name",
+  firstName: "first_name",
+  lastName: "last_name",
   email: "email",
   option: "option",
   building: "building",
@@ -66,18 +67,35 @@ export function waitlistConsentText(business: string, email: string, address?: s
   return `Yes, ${business} may email me about Sky: waitlist updates and launch news. ${business}, ${address ?? "[mailing address]"}, ${email}. I can unsubscribe at any time.`;
 }
 
-export type ConsultInput = { name: string; email: string; option: string; building: string; stage: string; timeline: string; budget: string };
-export type WaitlistInput = { email: string; consent: boolean };
-export type ConsultErrors = Partial<Record<"name" | "email" | "option" | "building" | "stage" | "timeline" | "budget", string>>;
-export type WaitlistErrors = Partial<Record<"email" | "consent", string>>;
+export type ConsultInput = { firstName: string; lastName: string; email: string; option: string; building: string; stage: string; timeline: string; budget: string };
+export type WaitlistInput = { firstName: string; lastName: string; email: string; consent: boolean };
+export type ConsultErrors = Partial<Record<"firstName" | "lastName" | "email" | "option" | "building" | "stage" | "timeline" | "budget", string>>;
+export type WaitlistErrors = Partial<Record<"firstName" | "lastName" | "email" | "consent", string>>;
 
 const get = (formData: FormData, name: string) => String(formData.get(name) ?? "").trim();
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const has = (list: readonly { value: string }[], v: string) => list.some((o) => o.value === v);
 
+/** First and last name, shared by both forms. */
+function readNames(formData: FormData) {
+  return {
+    firstName: get(formData, conceptFields.firstName).replace(/\s+/g, " "),
+    lastName: get(formData, conceptFields.lastName).replace(/\s+/g, " "),
+  };
+}
+
+function nameErrors(input: { firstName: string; lastName: string }) {
+  const errors: Partial<Record<"firstName" | "lastName", string>> = {};
+  if (!input.firstName) errors.firstName = "Enter your first name.";
+  else if (input.firstName.length > 60) errors.firstName = "Use 60 characters or fewer.";
+  if (!input.lastName) errors.lastName = "Enter your last name.";
+  else if (input.lastName.length > 60) errors.lastName = "Use 60 characters or fewer.";
+  return errors;
+}
+
 export function readConsult(formData: FormData): ConsultInput {
   return {
-    name: get(formData, conceptFields.name).replace(/\s+/g, " "),
+    ...readNames(formData),
     email: get(formData, conceptFields.email).toLowerCase(),
     option: get(formData, conceptFields.option),
     building: get(formData, conceptFields.building).replace(/\r\n/g, "\n"),
@@ -89,6 +107,7 @@ export function readConsult(formData: FormData): ConsultInput {
 
 export function readWaitlist(formData: FormData): WaitlistInput {
   return {
+    ...readNames(formData),
     email: get(formData, conceptFields.email).toLowerCase(),
     consent: formData.get(conceptFields.consent) === "yes",
   };
@@ -101,9 +120,7 @@ function emailError(email: string) {
 }
 
 export function validateConsult(input: ConsultInput): ConsultErrors {
-  const errors: ConsultErrors = {};
-  if (!input.name) errors.name = "Enter your name.";
-  else if (input.name.length > 120) errors.name = "Use 120 characters or fewer.";
+  const errors: ConsultErrors = nameErrors(input);
   const email = emailError(input.email);
   if (email) errors.email = email;
   if (!has(OPTIONS, input.option)) errors.option = "Choose the intro call or the paid option.";
@@ -116,7 +133,7 @@ export function validateConsult(input: ConsultInput): ConsultErrors {
 }
 
 export function validateWaitlist(input: WaitlistInput): WaitlistErrors {
-  const errors: WaitlistErrors = {};
+  const errors: WaitlistErrors = nameErrors(input);
   const email = emailError(input.email);
   if (email) errors.email = email;
   if (!input.consent) errors.consent = "Tick the box so we can email you about Sky. Without it, we can't add you to the waitlist.";

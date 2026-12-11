@@ -29,7 +29,7 @@ GitHub Actions runs this for you on every push (below).
 
 The site has two forms: **Book a consult** (intake) and the **Sky waitlist** (with the unticked CASL consent box and its exact wording, including the mailing address).
 
-- **With `FORM_ENDPOINT` set**, each form POSTs its fields as JSON to that address. It works with Formspree (`https://formspree.io/f/<id>`), Basin, Getform, or your own function (for example a Supabase Edge Function or a Cloudflare Worker). Fields sent: `form` (`consult` or `waitlist`), `_subject`, `_replyto`, then one field per question. The waitlist also sends its consent record: `Consent`, `Consent wording`, `Consent form` (form name and page address) and `Consent time` (UTC). Keep those records: Canada's anti-spam law (CASL) asks you to be able to show consent.
+- **With `FORM_ENDPOINT` set**, each form POSTs its fields as JSON to that address. It works with Formspree (`https://formspree.io/f/<id>`), Basin, Getform, or your own function (for example a Supabase Edge Function or a Cloudflare Worker). Fields sent: `form` (`consult` or `waitlist`), `_subject`, `_replyto`, then one field per question (both forms start with `First name` and `Last name`). The waitlist also sends its consent record: `Consent`, `Consent wording`, `Consent form` (form name and page address) and `Consent time` (UTC). Keep those records: Canada's anti-spam law (CASL) asks you to be able to show consent.
 - **Without it**, pressing Send opens the visitor's email app with a message to allanlavell@thinkrad.net, every field filled in. The visitor presses Send there.
 
 Set it at **build time** (it is baked into the files, and it is not a secret: anyone can see a form's address):
@@ -37,7 +37,7 @@ Set it at **build time** (it is baked into the files, and it is not a secret: an
 - Locally: copy `.env.example` to `.env.local` and fill in `FORM_ENDPOINT=...`, then `npm run build`.
 - On GitHub: add a repository variable named `FORM_ENDPOINT` (see Deploy, below), then re-run the deploy.
 
-Both forms also have a hidden "Leave this empty" field (`_gotcha`) that people never see. When a robot fills it in, the form pretends to send and sends nothing. It is deliberately not named like a real field (an earlier "Fax number" trap got filled in by browser autofill, so real requests were dropped).
+Both forms also have a hidden "Leave this empty" field (`_gotcha`) that people never see. When a robot fills it in, the form pretends to send and sends nothing. It is deliberately not named like a real field, so browser autofill leaves it empty.
 
 ## Deploy (GitHub Pages)
 
