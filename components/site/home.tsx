@@ -5,7 +5,6 @@ import { clientsPage, conceptHref, glitchImages, heroImage } from "@/lib/site/at
 import { CalendlyEmbed } from "./calendly-embed";
 import { ConsultForm, WaitlistForm } from "./concept-forms";
 import { HeroHeadline } from "./hero-headline";
-import { external, NewTab } from "./new-tab";
 import { GlitchReel } from "./glitch-reel";
 import { HeroGlitch } from "./hero-glitch";
 import { ClientWall, DiscordButton, Highlighted, Offers, SkyBlock, Pillars, ProductCard, ProfileCard, Stats } from "./parts";
@@ -141,12 +140,6 @@ export function AttractHome({ demo }: { demo: DemoContent }) {
               {concept.links?.calendly ? (
                 <div id="book-calendly" className="grid scroll-mt-24 content-start gap-3">
                   <CalendlyEmbed url={concept.links.calendly.href} title={`Book a time with ${demo.people?.[0]?.name ?? name} on Calendly`} />
-                  <p>
-                    <a href={concept.links.calendly.href} {...external} className="inline-flex min-h-12 items-center font-semibold text-accent-text underline underline-offset-4">
-                      {concept.links.calendly.label}
-                      <NewTab />
-                    </a>
-                  </p>
                 </div>
               ) : null}
             </div>
