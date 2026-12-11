@@ -78,8 +78,9 @@ function Traps({ prefix }: { prefix: string }) {
   return (
     <>
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor={`${prefix}-fax`}>Fax number</label>
-        <input id={`${prefix}-fax`} name={F.honeypot} tabIndex={-1} autoComplete="off" />
+        {/* Named and labelled so browser autofill doesn't recognise it: a filled trap means a robot. */}
+        <label htmlFor={`${prefix}-gotcha`}>Leave this empty</label>
+        <input id={`${prefix}-gotcha`} type="text" name={F.honeypot} tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" />
       </div>
       <input ref={started} type="hidden" name={F.startedAt} defaultValue="" />
     </>

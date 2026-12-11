@@ -37,7 +37,7 @@ Set it at **build time** (it is baked into the files, and it is not a secret: an
 - Locally: copy `.env.example` to `.env.local` and fill in `FORM_ENDPOINT=...`, then `npm run build`.
 - On GitHub: add a repository variable named `FORM_ENDPOINT` (see Deploy, below), then re-run the deploy.
 
-Both forms also have a hidden "Fax number" field that people never see. When a robot fills it in, the form pretends to send and sends nothing.
+Both forms also have a hidden "Leave this empty" field (`_gotcha`) that people never see. When a robot fills it in, the form pretends to send and sends nothing. It is deliberately not named like a real field (an earlier "Fax number" trap got filled in by browser autofill, so real requests were dropped).
 
 ## Deploy (GitHub Pages)
 

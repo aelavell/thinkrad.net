@@ -10,7 +10,7 @@ export const CONCEPT_FORM_NAMES: Record<ConceptFormKind, string> = {
   waitlist: "Concept waitlist form",
 };
 
-/** Field names. `fax` is a hidden spam trap that people never see, and `started_at` records when the form was opened. */
+/** Field names. `_gotcha` is a hidden spam trap that people never see (not named like a real field, so browser autofill leaves it empty), and `started_at` records when the form was opened. */
 export const conceptFields = {
   form: "form",
   name: "name",
@@ -21,7 +21,7 @@ export const conceptFields = {
   timeline: "timeline",
   budget: "budget",
   consent: "consent",
-  honeypot: "fax",
+  honeypot: "_gotcha",
   startedAt: "started_at",
 } as const;
 
