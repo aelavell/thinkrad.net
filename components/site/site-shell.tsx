@@ -68,7 +68,6 @@ export function AttractShell({ demo, current, children }: { demo: DemoContent; c
 
 
 function AttractFooter({ demo }: { demo: DemoContent }) {
-  const name = demo.business.name;
   const services = demo.services?.items ?? [];
   const gx = services.find((s) => s.link)?.link;
   const links = demo.concept?.links;
@@ -92,7 +91,7 @@ function AttractFooter({ demo }: { demo: DemoContent }) {
             ) : null}
           </p>
           <p>
-            © {new Date().getFullYear()} {name}
+            © 2026 ThinkRad Studios Inc.
           </p>
         </div>
         <ul aria-label="Elsewhere" className="grid content-start gap-1">
