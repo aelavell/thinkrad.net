@@ -7,7 +7,7 @@ import { ConsultForm, WaitlistForm } from "./concept-forms";
 import { HeroHeadline } from "./hero-headline";
 import { GlitchReel } from "./glitch-reel";
 import { HeroGlitch } from "./hero-glitch";
-import { ClientWall, DiscordButton, Highlighted, Offers, SkyBlock, Pillars, ProductCard, ProfileCard, Stats } from "./parts";
+import { ClientWall, DiscordButton, Highlighted, LinkedInButton, Offers, SkyBlock, Pillars, ProductCard, ProfileCard, Stats } from "./parts";
 import { AttractShell, Kicker, PxHeading } from "./site-shell";
 
 /**
@@ -121,7 +121,14 @@ export function AttractHome({ demo }: { demo: DemoContent }) {
               </p>
             ))}
           </div>
-          <ProfileCard demo={demo} />
+          <ProfileCard
+            demo={demo}
+            footer={
+              <div className="pt-2">
+                <LinkedInButton demo={demo} />
+              </div>
+            }
+          />
         </div>
       </section>
 
