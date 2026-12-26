@@ -471,7 +471,7 @@
     },
     "lab": {
       "title": "Sky",
-      "text": "Sky is a local-first command center for writing, planning, and coding — synced between phone and laptop. One workspace holds everything from quick notes to a full book, day-to-day tasks and code, with AI that edits alongside the user. Everything is end-to-end encrypted: Sky's servers store and forward only data they can't read.",
+      "text": "Sky is a local-first command center for writing, planning, and coding. One workspace holds everything from quick notes to a full book, day-to-day tasks and code, with AI that writes and edits alongside you. That AI runs on your device, so it works offline and what you ask it stays with you. Your pages live on your devices too, and sync between iPhone and Mac through your own iCloud Drive. No account, and no Sky servers.",
       "image": "sky-today.webp"
     },
     "vault": {
