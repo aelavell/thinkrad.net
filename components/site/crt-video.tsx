@@ -12,16 +12,18 @@ type Props = {
   /** Id of the written summary below the screen (the video has no sound, so this is its text alternative). */
   summaryId: string;
   label: string;
+  /** What it plays in: the CRT screen, or a phone with its button below, so it hides none of the app. */
+  frame?: "crt" | "phone";
   className?: string;
 };
 
 /**
- * A muted, looping video in the CRT screen. The poster image shows first; the video file is
+ * A muted, looping video in the CRT screen, or in a phone. The poster image shows first; the video file is
  * only fetched once the page has loaded and the screen is in view, and never with reduced
  * motion or data saver on (then a Play button loads it on request). A Pause button is always
  * there while it plays (WCAG 2.2.2).
  */
-export function CrtVideo({ src, poster, priority, summaryId, label, className }: Props) {
+export function CrtVideo({ src, poster, priority, summaryId, label, frame = "crt", className }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [load, setLoad] = useState(false);
@@ -64,9 +66,11 @@ export function CrtVideo({ src, poster, priority, summaryId, label, className }:
     else v.pause();
   };
 
+  const phone = frame === "phone";
+
   return (
-    <div className={cn("crt-bezel", className)}>
-      <div ref={box} className="crt-screen" style={{ aspectRatio: `${poster.width} / ${poster.height}` }}>
+    <div className={cn(phone ? "grid justify-items-center gap-4" : "crt-bezel", className)}>
+      <div ref={box} className={phone ? "phone-frame phone-video" : "crt-screen"} style={{ aspectRatio: `${poster.width} / ${poster.height}` }}>
         {load ? (
           <video
             ref={video}
@@ -97,7 +101,10 @@ export function CrtVideo({ src, poster, priority, summaryId, label, className }:
       <button
         type="button"
         onClick={toggle}
-        className="absolute right-5 bottom-5 z-10 inline-flex min-h-12 items-center gap-2 rounded-pill border border-text bg-scrim px-4 text-meta font-semibold text-text hover:bg-surface-2"
+        className={cn(
+          "inline-flex min-h-12 items-center gap-2 rounded-pill border border-text bg-scrim px-4 text-meta font-semibold text-text hover:bg-surface-2",
+          !phone && "absolute right-5 bottom-5 z-10",
+        )}
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="currentColor">
           {playing ? <path d="M6 5h4v14H6zM14 5h4v14h-4z" /> : <path d="M7 4.5v15l13-7.5z" />}

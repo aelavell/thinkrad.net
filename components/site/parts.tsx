@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- site images are pre-sized WebP files served as static assets. */
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import Link from "next/link";
 import { buttonClasses } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
@@ -229,13 +229,26 @@ export function DiscordButton({ demo }: { demo: DemoContent }) {
  * the phone stands about as tall as the words (stacked, phone under the words, on phones).
  */
 export function SkyBlock({ demo, children, eager }: { demo: DemoContent; children: ReactNode; eager?: boolean }) {
-  const shot = demo.concept?.lab.image ? imageFile(demo, demo.concept.lab.image) : null;
+  const lab = demo.concept?.lab;
+  const video = lab ? videoFor(demo, lab.title) : null;
+  const poster = video ? imageFile(demo, video.poster) : null;
+  const shot = lab?.image ? imageFile(demo, lab.image) : null;
+  const summaryId = useId();
   return (
     <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-14">
       <div className="grid content-start gap-4" data-reveal>
         {children}
       </div>
-      {shot ? (
+      {lab && video && poster ? (
+        <figure className="sky-phone justify-self-center">
+          <CrtVideo src={videoSrc(demo, video)} poster={poster} priority={eager} summaryId={summaryId} label={`${lab.title} video, no sound`} frame="phone" />
+          {/* Read out with the video (aria-describedby), not shown on screen. */}
+          <figcaption id={summaryId} className="sr-only">
+            <span>Video description: </span>
+            {video.summary}
+          </figcaption>
+        </figure>
+      ) : shot ? (
         <div className="phone-frame sky-phone justify-self-center">
           <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading={eager ? "eager" : "lazy"} decoding="async" className="block h-auto w-full" />
         </div>

@@ -17,7 +17,7 @@ The font files are not in this folder: `next build` downloads them and serves th
 | --- | --- | --- |
 | logo.webp, favicon.ico, icon-32.png, apple-touch-icon.png, share.png | ThinkRad | ThinkRad's own logo (from thinkrad.net). |
 | product-1.webp, spacerace.mp4, glitchwizard.mp4 | ThinkRad | From thinkrad.net. |
-| product-2.webp, glitch-wizard-logo.webp, glitch-x-logo.webp, sky-today.webp | ThinkRad | Supplied by Allan Lavell for this site. |
+| product-2.webp, glitch-wizard-logo.webp, glitch-x-logo.webp, sky-today.webp, sky-demo.webp, sky-demo.mp4 | ThinkRad | Supplied by Allan Lavell for this site. |
 | allan-lavell.webp | Allan Lavell | Supplied by Allan for this site. |
 | client-*.webp (10 logos) | Each client (MindSea, VSCO, Within, Arcturus, Hyperspektiv, Novonix, Hype Machine, FlyMachine, Dalhousie University, ShiftKey Labs) | Trademarks of their owners, used only to name them as clients. Allan confirmed every client agreed to be named with their logo. Not for reuse outside this site. |
 | glitch-1, -2, -3, -5, -6 (.webp and -still.webp) | The Glitch Wizard community artists | Made with Glitch Wizard and posted on the Glitch Wizard Tumblr (glitchwizards.tumblr.com), chosen by Allan. **Check before launch** that each artist is happy for their piece to appear on the site, and credit them if they ask. |

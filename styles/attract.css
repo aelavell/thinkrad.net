@@ -358,6 +358,18 @@
   background: var(--bg);
   box-shadow: var(--glow-cyan);
 }
+/* A video in the phone, whose shape is set to the screen's, inside the border. */
+.phone-video {
+  box-sizing: content-box;
+  width: calc(100% - 1rem);
+}
+.phone-video > img,
+.phone-video > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 /* Work page: the whole client card is one link (the name's link, stretched over the card). */
 .aw-card-link {

@@ -221,11 +221,11 @@
       "height": 576
     },
     {
-      "file": "sky-today.webp",
+      "file": "sky-demo.webp",
       "role": "product",
-      "alt": "Sky app Today screen with a daily note, tasks due today and tasks done",
-      "width": 440,
-      "height": 961
+      "alt": "Sky on an iPhone, listing pages: a novel chapter with a picture of misty hills, then a page called Colour wheel",
+      "width": 720,
+      "height": 1566
     }
   ],
   "videos": [
@@ -244,6 +244,14 @@
       "summary": "About 27 seconds of Glitch Wizard on an iPhone, with no sound. A sunset photo over the water is glitched again and again with effects named Soundbend, PNG and Blade: bright bands of colour, smeared pixels and a black-and-white split.",
       "width": 152,
       "height": 316
+    },
+    {
+      "file": "sky-demo.mp4",
+      "poster": "sky-demo.webp",
+      "for": "Sky",
+      "summary": "About 26 seconds of Sky on an iPhone, with no sound and made-up pages. A page called Colour wheel opens from the list. It says \"This is live Expo code run on-device, generating a visual. Check out the source!\", above a turning spiral of coloured dots. Its Source tab opens, and the code scrolls by. Next come a December calendar with the day's tasks, and a board with Todo, Doing and Review rows. Last, the on-device AI is asked \"What should I do first today?\" and answers with two tasks: rewrite the river scene, and send chapter 2 to the book club.",
+      "width": 720,
+      "height": 1566
     }
   ],
   "concept": {
@@ -472,7 +480,7 @@
     "lab": {
       "title": "Sky",
       "text": "Sky is a local-first command center for writing, planning, and coding. One workspace holds everything from quick notes to a full book, day-to-day tasks and code, with AI that writes and edits alongside you. That AI runs on your device, so it works offline and what you ask it stays with you. Your pages live on your devices too, and sync between iPhone and Mac through your own iCloud Drive. No account, and no Sky servers.",
-      "image": "sky-today.webp"
+      "image": "sky-demo.webp"
     },
     "vault": {
       "title": "SpaceRace",
