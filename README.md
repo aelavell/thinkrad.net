@@ -1,6 +1,6 @@
 # thinkrad.net
 
-The ThinkRad website: Home, Clients, Products, The Lab, About, Press kit, Privacy and a "Game over" 404 page.
+The ThinkRad website: Home, Clients, Products, The Lab, Sky, About, Press kit, Privacy and a "Game over" 404 page.
 It is a Next.js project that builds to plain static files (HTML, CSS, JS, images) in `out/`, served by GitHub Pages, with no server and no database.
 
 ## Requirements
@@ -29,7 +29,7 @@ GitHub Actions runs this for you on every push (below).
 
 The site has two forms: **Book a consult** (intake) and the **Sky waitlist** (with the unticked CASL consent box and its exact wording, including the mailing address).
 
-- **With `FORM_ENDPOINT` set**, each form POSTs its fields as JSON to that address. It works with Formspree (`https://formspree.io/f/<id>`), Basin, Getform, or your own function (for example a Supabase Edge Function or a Cloudflare Worker). Fields sent: `form` (`consult` or `waitlist`), `_subject`, `_replyto`, then one field per question (both forms start with `First name` and `Last name`). The waitlist also sends its consent record: `Consent`, `Consent wording`, `Consent form` (form name and page address) and `Consent time` (UTC). Keep those records: Canada's anti-spam law (CASL) asks you to be able to show consent.
+- **With `FORM_ENDPOINT` set**, each form POSTs its fields as JSON to that address. It works with Formspree (`https://formspree.io/f/<id>`), Basin, Getform, or your own function (for example a Supabase Edge Function or a Cloudflare Worker). Fields sent: `form` (`consult` or `waitlist`), `_subject`, `_replyto`, then one field per question (both forms start with `First name` and `Last name`). The waitlist also sends `Apple ID email` when the visitor fills in that optional field, and its consent record: `Consent`, `Consent wording`, `Consent form` (form name and page address) and `Consent time` (UTC). Keep those records: Canada's anti-spam law (CASL) asks you to be able to show consent.
 - **Without it**, pressing Send opens the visitor's email app with a message to allanlavell@thinkrad.net, every field filled in. The visitor presses Send there.
 
 Set it at **build time** (it is baked into the files, and it is not a secret: anyone can see a form's address):

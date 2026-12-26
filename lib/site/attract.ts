@@ -13,6 +13,7 @@ export const attractPages = (demo: DemoContent) =>
     clientsPage(demo) === "clients" ? { page: "clients", title: "Clients" } : { page: "work", title: "Work" },
     { page: "products", title: "Products" },
     { page: "lab", title: "The Lab" },
+    { page: "sky", title: "Sky" },
     { page: "about", title: "About" },
     { page: "press", title: "Press kit" },
   ] as const;

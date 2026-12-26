@@ -51,7 +51,7 @@ export type DemoConcept = Sourced & {
   offers: { title: string; text: string }[];
   /** Product details for the services with a page, by service title. */
   products: Record<string, { kicker: string; features: string[]; badge?: string; note?: string }>;
-  /** The Lab's project; image: a phone screenshot from images, shown in a phone frame. */
+  /** The Lab's project; text: its words on the home, Lab and Sky pages; image: a phone screenshot from images, shown in a phone frame. */
   lab: { title: string; text: string; image?: string };
   /** One gallery image (its still copy, when it has one) in the hero's CRT frame, in place of the reel. */
   hero_image?: string;

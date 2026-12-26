@@ -27,6 +27,8 @@ export default async function Page({ params }: Props) {
       return <P.AttractProductsPage demo={site} />;
     case "lab":
       return <P.AttractLabPage demo={site} />;
+    case "sky":
+      return <P.AttractSkyPage demo={site} />;
     case "about":
       return <P.AttractAboutPage demo={site} />;
     case "press":

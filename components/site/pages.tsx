@@ -176,6 +176,34 @@ export function AttractServicePage({ demo, service }: { demo: DemoContent; servi
   );
 }
 
+/** The waitlist form in its card, on the Lab and Sky pages. */
+function WaitlistCard({ demo, concept: c }: { demo: DemoContent; concept: NonNullable<DemoContent["concept"]> }) {
+  return (
+    <div className="rounded-lg border border-line bg-surface p-5 md:p-8">
+      <WaitlistForm business={demo.business.name} contact={c.consult.deliver_to} project={c.lab.title} address={c.mailing_address} />
+    </div>
+  );
+}
+
+/** Sky's own page: only its words, waitlist and video. No vault or booking band. */
+export function AttractSkyPage({ demo }: { demo: DemoContent }) {
+  const c = demo.concept;
+  if (!c) return null;
+  return (
+    <AttractShell demo={demo} current="sky">
+      <section id="attract-top" aria-labelledby="page-title" className="mx-auto max-w-[75rem] px-5 pt-24 pb-12 md:px-10 md:pt-32">
+        <SkyBlock demo={demo} eager>
+          <PxHeading as="h1" id="page-title" className="px-glow-magenta">
+            {c.lab.title}
+          </PxHeading>
+          <p className="text-lead">{c.lab.text}</p>
+          <WaitlistCard demo={demo} concept={c} />
+        </SkyBlock>
+      </section>
+    </AttractShell>
+  );
+}
+
 /** The Lab: the current project with its waitlist, then the vault. */
 export function AttractLabPage({ demo }: { demo: DemoContent }) {
   const c = demo.concept;
@@ -189,9 +217,7 @@ export function AttractLabPage({ demo }: { demo: DemoContent }) {
             {`The Lab: ${c.lab.title}`}
           </PxHeading>
           <p className="text-lead">{c.lab.text}</p>
-          <div className="rounded-lg border border-line bg-surface p-5 md:p-8">
-            <WaitlistForm business={demo.business.name} contact={c.consult.deliver_to} project={c.lab.title} address={c.mailing_address} />
-          </div>
+          <WaitlistCard demo={demo} concept={c} />
         </SkyBlock>
       </section>
       <section aria-labelledby="vault-title" className="border-y border-line bg-surface">

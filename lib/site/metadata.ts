@@ -23,6 +23,7 @@ export function pageMetadata(page = "", demo: DemoContent = site): Metadata {
   else if (page === "clients") description = `The teams ${name} has built apps, graphics and video features for, with the work and the stack.`;
   else if (page === "products") description = `${listTitles(demo)}: the apps ${name} makes and publishes.`;
   else if (page === "lab" && demo.concept) description = `${demo.concept.lab.text} Join the waitlist, and visit the vault.`;
+  else if (page === "sky" && demo.concept) description = demo.concept.lab.text;
   else if (page === "about") description = demo.about?.paragraphs[0] ?? name;
   else if (page === "privacy") description = `What ${name}'s forms collect, why, and who to contact.`;
   const label = page === "lab" ? "Lab" : page === "privacy" ? "Privacy" : page ? conceptPages(demo).find((p) => p.page === page)?.title : undefined;

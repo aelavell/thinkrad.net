@@ -51,7 +51,7 @@ export default function PrivacyPage() {
               your budget range.
             </li>
             <li>
-              <strong>{site.concept?.lab.title ?? "Waitlist"} waitlist:</strong> your first and last name, your email address, and a record of your consent: that you ticked the
+              <strong>{site.concept?.lab.title ?? "Waitlist"} waitlist:</strong> your first and last name, your email address, your Apple ID email if you choose to give it, and a record of your consent: that you ticked the
               box, the exact wording beside it, which form it was, and the date and time.
             </li>
           </ul>
@@ -61,7 +61,7 @@ export default function PrivacyPage() {
         <Part id="why" title="Why">
           <p>
             Consult requests are used only to reply to you about your project. Waitlist email addresses are used only to send you news about{" "}
-            {site.concept?.lab.title ?? "the project"}, as the consent box says. {name} does not sell or share your details for anyone else&apos;s
+            {site.concept?.lab.title ?? "the project"}, as the consent box says. An Apple ID email is used only to give you access to the Apple TestFlight alpha. {name} does not sell or share your details for anyone else&apos;s
             marketing.
           </p>
         </Part>

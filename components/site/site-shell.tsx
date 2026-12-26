@@ -17,7 +17,7 @@ const ROOT_ID = "attract-root";
 
 /** The frame of every page: header, main, footer, effects. */
 /** "work" is the clients page, whatever its address ("work" or "clients"). */
-export type AttractSection = "home" | "work" | "products" | "lab" | "about" | "press";
+export type AttractSection = "home" | "work" | "products" | "lab" | "sky" | "about" | "press";
 
 
 export function AttractShell({ demo, current, children }: { demo: DemoContent; current?: AttractSection | "privacy"; children: ReactNode }) {
@@ -30,6 +30,7 @@ export function AttractShell({ demo, current, children }: { demo: DemoContent; c
         [clientsPage(demo), clientsPage(demo) === "clients" ? "Clients" : "Work"],
         ["products", "Products"],
         ["lab", "Lab"],
+        ["sky", "Sky"],
         ["about", "About"],
       ] as const
     ).map(([page, label]) => ({ href: conceptHref(demo, page), label, current: current === (page === "clients" ? "work" : page) })),

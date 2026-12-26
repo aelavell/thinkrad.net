@@ -9,7 +9,7 @@ export type NavLink = { href: string; label: string; current?: boolean };
 
 /**
  * Transparent over the hero, solid once the top of the page scrolls away (watched with an
- * IntersectionObserver on #attract-top, so no scroll handler runs). On phones the four links
+ * IntersectionObserver on #attract-top, so no scroll handler runs). On phones the links
  * fold into a menu button; the booking button always shows.
  */
 export function AttractHeader({ logo, links, book }: { logo: ReactNode; links: NavLink[]; book: NavLink }) {
@@ -40,7 +40,7 @@ export function AttractHeader({ logo, links, book }: { logo: ReactNode; links: N
 
   const linkClass = (current?: boolean) =>
     cn(
-      "inline-flex min-h-12 items-center rounded-control px-3 font-semibold text-text underline-offset-8 hover:text-cyan hover:underline",
+      "inline-flex min-h-12 items-center rounded-control px-3 md:px-2 lg:px-3 font-semibold text-text underline-offset-8 hover:text-cyan hover:underline",
       current && "text-cyan underline",
     );
 
@@ -58,7 +58,7 @@ export function AttractHeader({ logo, links, book }: { logo: ReactNode; links: N
               </li>
             ))}
           </ul>
-          <Link href={book.href} className={cn(buttonClasses({ size: "sm" }), "px-4 md:ml-2")}>
+          <Link href={book.href} className={cn(buttonClasses({ size: "sm" }), "px-4 whitespace-nowrap md:ml-2")}>
             {book.label}
           </Link>
           <button

@@ -479,7 +479,7 @@
     },
     "lab": {
       "title": "Sky",
-      "text": "Sky is a local-first command center for writing, planning, and coding. One workspace holds everything from quick notes to a full book, day-to-day tasks and code, with AI that writes and edits alongside you. That AI runs on your device, so it works offline and what you ask it stays with you. Your pages live on your devices too, and sync between iPhone and Mac through your own iCloud Drive. No account, and no Sky servers.",
+      "text": "Sky is a local-first command center for writing, planning, and coding. One workspace holds everything from quick notes to a full book, day-to-day tasks and code, with AI that writes and edits alongside you. That AI runs on your device, so it works offline and what you ask it stays with you. Add #tags to your Pages, turn them into tasks via #todo, add !dates - and you're off to the races. You will be able to find your ideas again. Your Pages live on your devices too, and sync between iPhone and Mac through your own iCloud Drive. No account, and no Sky servers.",
       "image": "sky-demo.webp"
     },
     "vault": {

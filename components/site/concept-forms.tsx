@@ -253,6 +253,7 @@ export function WaitlistForm({ business, contact, project, address }: { business
         ["First name", v.firstName],
         ["Last name", v.lastName],
         ["Email", v.email],
+        ...(v.appleId ? [["Apple ID email", v.appleId] as [string, string]] : []),
         ["Consent", "Yes (box ticked)"],
         ["Consent wording", consentText],
         ["Consent form", `${project} waitlist, ${typeof location === "undefined" ? "" : location.href}`],
@@ -281,7 +282,7 @@ export function WaitlistForm({ business, contact, project, address }: { business
       <Problems count={Object.keys(errors).length} message={state.status === "error" ? state.message : undefined} />
       <NameFields values={values} errors={errors} />
       <TextField
-        label="Email address"
+        label="Contact email address"
         name={F.email}
         type="email"
         autoComplete="email"
@@ -290,6 +291,16 @@ export function WaitlistForm({ business, contact, project, address }: { business
         maxLength={254}
         defaultValue={values?.email}
         error={errors.email}
+      />
+      <TextField
+        label="Apple ID email (Optional - for Apple TestFlight alpha access)"
+        name={F.appleId}
+        type="email"
+        autoComplete="off"
+        inputMode="email"
+        maxLength={254}
+        defaultValue={values?.appleId}
+        error={errors.appleId}
       />
       <CheckboxField
         name={F.consent}

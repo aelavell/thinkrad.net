@@ -16,6 +16,7 @@ export const conceptFields = {
   firstName: "first_name",
   lastName: "last_name",
   email: "email",
+  appleId: "apple_id",
   option: "option",
   building: "building",
   stage: "stage",
@@ -68,9 +69,9 @@ export function waitlistConsentText(business: string, email: string, address?: s
 }
 
 export type ConsultInput = { firstName: string; lastName: string; email: string; option: string; building: string; stage: string; timeline: string; budget: string };
-export type WaitlistInput = { firstName: string; lastName: string; email: string; consent: boolean };
+export type WaitlistInput = { firstName: string; lastName: string; email: string; appleId: string; consent: boolean };
 export type ConsultErrors = Partial<Record<"firstName" | "lastName" | "email" | "option" | "building" | "stage" | "timeline" | "budget", string>>;
-export type WaitlistErrors = Partial<Record<"firstName" | "lastName" | "email" | "consent", string>>;
+export type WaitlistErrors = Partial<Record<"firstName" | "lastName" | "email" | "appleId" | "consent", string>>;
 
 const get = (formData: FormData, name: string) => String(formData.get(name) ?? "").trim();
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -109,6 +110,7 @@ export function readWaitlist(formData: FormData): WaitlistInput {
   return {
     ...readNames(formData),
     email: get(formData, conceptFields.email).toLowerCase(),
+    appleId: get(formData, conceptFields.appleId).toLowerCase(),
     consent: formData.get(conceptFields.consent) === "yes",
   };
 }
@@ -136,6 +138,8 @@ export function validateWaitlist(input: WaitlistInput): WaitlistErrors {
   const errors: WaitlistErrors = nameErrors(input);
   const email = emailError(input.email);
   if (email) errors.email = email;
+  // Optional; TestFlight invites go to an email address, so a filled-in one has to be an email.
+  if (input.appleId && emailError(input.appleId)) errors.appleId = "Enter an Apple ID email like name@example.com, or leave it empty.";
   if (!input.consent) errors.consent = "Tick the box so we can email you about Sky. Without it, we can't add you to the waitlist.";
   return errors;
 }
