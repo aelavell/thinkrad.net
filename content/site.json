@@ -223,7 +223,7 @@
     {
       "file": "sky-demo.webp",
       "role": "product",
-      "alt": "Sky on an iPhone, listing pages: a novel chapter with a picture of misty hills, then a page called Colour wheel",
+      "alt": "Sky on an iPhone, listing pages: a novel chapter with a picture of misty hills, then a page called Spiral",
       "width": 720,
       "height": 1566
     }
@@ -249,7 +249,7 @@
       "file": "sky-demo.mp4",
       "poster": "sky-demo.webp",
       "for": "Sky",
-      "summary": "About 26 seconds of Sky on an iPhone, with no sound and made-up pages. A page called Colour wheel opens from the list. It says \"This is live Expo code run on-device, generating a visual. Check out the source!\", above a turning spiral of coloured dots. Its Source tab opens, and the code scrolls by. Next come a December calendar with the day's tasks, and a board with Todo, Doing and Review rows. Last, the on-device AI is asked \"What should I do first today?\" and answers with two tasks: rewrite the river scene, and send chapter 2 to the book club.",
+      "summary": "About a minute of Sky on an iPhone, with no sound and made-up pages. A novel chapter called The River opens, with a picture of misty hills at the top, and the sentence \"She ran.\" is typed at the end of its first paragraph. Next, a page called Spiral says \"This is live Expo code run on-device, generating a visual. Check out the source!\", above a turning spiral of blue and purple dots. Its Source tab opens, and the code scrolls by. Back on the drawing, the on-device AI is asked to \"Change the color palette\". It changes the code, and the dots turn coral, teal and purple. Then a new page called Chapter 4: Ferry Songs is created. Sky suggests hashtags for it: #music is tapped, #novel is picked from the list of existing tags, and the page appears at the top of the list with both. On a December calendar, tapping different days shows what is due on each. On a board, a task called Sketch three cover ideas is dragged from Todo to Doing. Last, in Chat, the AI is asked \"What should I do first today?\" and answers with two tasks: rewrite the river scene, and send chapter 2 to the book club.",
       "width": 720,
       "height": 1566
     }
