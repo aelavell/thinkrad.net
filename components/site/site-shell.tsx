@@ -77,7 +77,7 @@ function AttractFooter({ demo }: { demo: DemoContent }) {
     <footer className="mt-10 border-t border-line">
       <div className="mx-auto grid max-w-[75rem] gap-8 px-5 py-10 text-small text-muted md:grid-cols-[1fr_auto] md:px-10">
         <div className="grid content-start gap-3">
-          <p className="px text-small text-cyan">Game over? Insert coin.</p>
+          <p className="px text-small text-cyan">Game over. Insert coin.</p>
           <p>
             <Link href={bookHref(demo)} className="inline-flex min-h-11 items-center font-semibold text-accent-text underline underline-offset-4">
               Book a consult
