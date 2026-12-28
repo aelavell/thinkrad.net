@@ -353,7 +353,7 @@ export function AndroidBetaForm({ business, contact, app, address }: { business:
           {state.via.kind === "mailto" ? "Almost there" : "You're signed up"}
         </h2>
         <MailtoNote via={state.via} />
-        <p>{business} will email your contact address when there&apos;s a beta for you to try.</p>
+        <p>{business} will contact you shortly with Google Play {app} Beta access.</p>
       </div>
     );
   }
