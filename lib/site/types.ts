@@ -53,6 +53,8 @@ export type DemoConcept = Sourced & {
   products: Record<string, { kicker: string; features: string[]; badge?: string; note?: string }>;
   /** The Lab's project; text: its words on the home, Lab and Sky pages; image: a phone screenshot from images, shown in a phone frame. */
   lab: { title: string; text: string; image?: string };
+  /** An app's Android beta sign-up page, /<page>; for: the service it belongs to, whose logo it shows and whose card links to it; nav_label: its name in the header menu. */
+  android_beta?: { page: string; for: string; title: string; text: string; link_label: string; nav_label: string };
   /** One gallery image (its still copy, when it has one) in the hero's CRT frame, in place of the reel. */
   hero_image?: string;
   /** Words of the hero headline set in the second colour (cyan), as written there. */

@@ -34,6 +34,7 @@ export default async function Page({ params }: Props) {
     case "press":
       return <P.AttractPressPage demo={site} />;
   }
+  if (page === site.concept?.android_beta?.page) return <P.AttractAndroidBetaPage demo={site} />;
   const service = serviceByPage(site, page);
   if (!service) notFound();
   return <P.AttractServicePage demo={site} service={service} />;

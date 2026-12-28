@@ -129,6 +129,7 @@ export function StoreLinks({ service }: { service: Service }) {
 export function ProductCard({ demo, service, eager }: { demo: DemoContent; service: Service; eager?: boolean }) {
   const img = service.image ? imageFile(demo, service.image) : null;
   const extra = demo.concept?.products[service.title];
+  const beta = demo.concept?.android_beta?.for === service.title ? demo.concept.android_beta : null;
   return (
     <li data-reveal className="marquee-card grid grid-rows-[auto_auto_auto_1fr_auto_auto] content-start gap-4 rounded-lg border border-line bg-surface p-5 md:p-6">
       {img ? (
@@ -153,6 +154,12 @@ export function ProductCard({ demo, service, eager }: { demo: DemoContent; servi
       {service.page ? (
         <Link href={conceptHref(demo, service.page)} className={linkClass}>
           More about {service.title}
+          <span aria-hidden="true">&nbsp;→</span>
+        </Link>
+      ) : null}
+      {beta ? (
+        <Link href={conceptHref(demo, beta.page)} className={linkClass}>
+          {beta.link_label}
           <span aria-hidden="true">&nbsp;→</span>
         </Link>
       ) : null}

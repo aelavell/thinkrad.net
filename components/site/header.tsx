@@ -9,7 +9,7 @@ export type NavLink = { href: string; label: string; current?: boolean };
 
 /**
  * Transparent over the hero, solid once the top of the page scrolls away (watched with an
- * IntersectionObserver on #attract-top, so no scroll handler runs). On phones the links
+ * IntersectionObserver on #attract-top, so no scroll handler runs). On phones and tablets the links
  * fold into a menu button; the booking button always shows.
  */
 export function AttractHeader({ logo, links, book }: { logo: ReactNode; links: NavLink[]; book: NavLink }) {
@@ -40,7 +40,7 @@ export function AttractHeader({ logo, links, book }: { logo: ReactNode; links: N
 
   const linkClass = (current?: boolean) =>
     cn(
-      "inline-flex min-h-12 items-center rounded-control px-3 md:px-2 lg:px-3 font-semibold text-text underline-offset-8 hover:text-cyan hover:underline",
+      "inline-flex min-h-12 items-center rounded-control px-3 font-semibold text-text underline-offset-8 hover:text-cyan hover:underline",
       current && "text-cyan underline",
     );
 
@@ -49,7 +49,7 @@ export function AttractHeader({ logo, links, book }: { logo: ReactNode; links: N
       <div className="mx-auto flex max-w-[75rem] items-center justify-between gap-3 px-5 py-2 md:px-10">
         {logo}
         <nav aria-label="Main" className="flex items-center gap-1 md:gap-2">
-          <ul className="hidden items-center gap-1 md:flex">
+          <ul className="hidden items-center gap-1 lg:flex">
             {links.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={linkClass(l.current)} aria-current={l.current ? "page" : undefined}>
@@ -64,7 +64,7 @@ export function AttractHeader({ logo, links, book }: { logo: ReactNode; links: N
           <button
             ref={toggle}
             type="button"
-            className="inline-flex size-12 items-center justify-center rounded-control text-text md:hidden"
+            className="inline-flex size-12 items-center justify-center rounded-control text-text lg:hidden"
             aria-expanded={open}
             aria-controls={menuId}
             onClick={() => setOpen((o) => !o)}
@@ -76,7 +76,7 @@ export function AttractHeader({ logo, links, book }: { logo: ReactNode; links: N
           </button>
         </nav>
       </div>
-      <div id={menuId} hidden={!open} className="border-t border-line md:hidden">
+      <div id={menuId} hidden={!open} className="border-t border-line lg:hidden">
         <ul className="mx-auto grid max-w-[75rem] gap-1 px-5 py-3">
           {links.map((l) => (
             <li key={l.href}>

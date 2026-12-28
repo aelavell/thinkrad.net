@@ -1,13 +1,14 @@
 /*
- * The site's two forms: "Book a consult" (intake) and the Lab's waitlist. Their wording and
- * checks. Sending is in deliver.ts.
+ * The site's forms: "Book a consult" (intake), the Lab's waitlist and the Android beta sign-up.
+ * Their wording and checks. Sending is in deliver.ts.
  */
 
-export type ConceptFormKind = "consult" | "waitlist";
+export type ConceptFormKind = "consult" | "waitlist" | "android-beta";
 
 export const CONCEPT_FORM_NAMES: Record<ConceptFormKind, string> = {
   consult: "Concept consult form",
   waitlist: "Concept waitlist form",
+  "android-beta": "Concept Android beta form",
 };
 
 /** Field names. `_gotcha` is a hidden spam trap that people never see (not named like a real field, so browser autofill leaves it empty), and `started_at` records when the form was opened. */
@@ -17,6 +18,7 @@ export const conceptFields = {
   lastName: "last_name",
   email: "email",
   appleId: "apple_id",
+  playEmail: "play_store_email",
   option: "option",
   building: "building",
   stage: "stage",
@@ -68,16 +70,23 @@ export function waitlistConsentText(business: string, email: string, address?: s
   return `Yes, ${business} may email me about Sky: waitlist updates and launch news. ${business}, ${address ?? "[mailing address]"}, ${email}. I can unsubscribe at any time.`;
 }
 
+/** The Android beta's consent wording, stored with each sign-up like the waitlist's. */
+export function androidBetaConsentText(business: string, app: string, email: string, address?: string) {
+  return `Yes, ${business} may email me about ${app} for Android: beta invites, updates and launch news. ${business}, ${address ?? "[mailing address]"}, ${email}. I can unsubscribe at any time.`;
+}
+
 export type ConsultInput = { firstName: string; lastName: string; email: string; option: string; building: string; stage: string; timeline: string; budget: string };
 export type WaitlistInput = { firstName: string; lastName: string; email: string; appleId: string; consent: boolean };
+export type AndroidBetaInput = { firstName: string; lastName: string; playEmail: string; email: string; consent: boolean };
 export type ConsultErrors = Partial<Record<"firstName" | "lastName" | "email" | "option" | "building" | "stage" | "timeline" | "budget", string>>;
 export type WaitlistErrors = Partial<Record<"firstName" | "lastName" | "email" | "appleId" | "consent", string>>;
+export type AndroidBetaErrors = Partial<Record<"firstName" | "lastName" | "playEmail" | "email" | "consent", string>>;
 
 const get = (formData: FormData, name: string) => String(formData.get(name) ?? "").trim();
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const has = (list: readonly { value: string }[], v: string) => list.some((o) => o.value === v);
 
-/** First and last name, shared by both forms. */
+/** First and last name, shared by all the forms. */
 function readNames(formData: FormData) {
   return {
     firstName: get(formData, conceptFields.firstName).replace(/\s+/g, " "),
@@ -115,6 +124,15 @@ export function readWaitlist(formData: FormData): WaitlistInput {
   };
 }
 
+export function readAndroidBeta(formData: FormData): AndroidBetaInput {
+  return {
+    ...readNames(formData),
+    playEmail: get(formData, conceptFields.playEmail).toLowerCase(),
+    email: get(formData, conceptFields.email).toLowerCase(),
+    consent: formData.get(conceptFields.consent) === "yes",
+  };
+}
+
 function emailError(email: string) {
   if (!email) return "Enter your email address.";
   if (email.length > 254 || !EMAIL.test(email)) return "Enter an email address like name@example.com.";
@@ -141,6 +159,16 @@ export function validateWaitlist(input: WaitlistInput): WaitlistErrors {
   // Optional; TestFlight invites go to an email address, so a filled-in one has to be an email.
   if (input.appleId && emailError(input.appleId)) errors.appleId = "Enter an Apple ID email like name@example.com, or leave it empty.";
   if (!input.consent) errors.consent = "Tick the box so we can email you about Sky. Without it, we can't add you to the waitlist.";
+  return errors;
+}
+
+export function validateAndroidBeta(input: AndroidBetaInput): AndroidBetaErrors {
+  const errors: AndroidBetaErrors = nameErrors(input);
+  const playEmail = emailError(input.playEmail);
+  if (playEmail) errors.playEmail = input.playEmail ? playEmail : "Enter the email address you use for the Play Store.";
+  const email = emailError(input.email);
+  if (email) errors.email = email;
+  if (!input.consent) errors.consent = "Tick the box so we can email you about the beta. Without it, we can't sign you up.";
   return errors;
 }
 

@@ -1,6 +1,6 @@
 # thinkrad.net
 
-The ThinkRad website: Home, Clients, Products, The Lab, Sky, About, Press kit, Privacy and a "Game over" 404 page.
+The ThinkRad website: Home, Clients, Products, The Lab, Sky, Glitch X for Android (beta sign-up), About, Press kit, Privacy and a "Game over" 404 page.
 It is a Next.js project that builds to plain static files (HTML, CSS, JS, images) in `out/`, served by GitHub Pages, with no server and no database.
 
 ## Requirements
@@ -27,9 +27,9 @@ GitHub Actions runs this for you on every push (below).
 
 ## The forms (FORM_ENDPOINT)
 
-The site has two forms: **Book a consult** (intake) and the **Sky waitlist** (with the unticked CASL consent box and its exact wording, including the mailing address).
+The site has three forms: **Book a consult** (intake), the **Sky waitlist** and the **Glitch X Android beta** sign-up at `/glitchx-android/` (the last two with the unticked CASL consent box and its exact wording, including the mailing address).
 
-- **With `FORM_ENDPOINT` set**, each form POSTs its fields as JSON to that address. It works with Formspree (`https://formspree.io/f/<id>`), Basin, Getform, or your own function (for example a Supabase Edge Function or a Cloudflare Worker). Fields sent: `form` (`consult` or `waitlist`), `_subject`, `_replyto`, then one field per question (both forms start with `First name` and `Last name`). The waitlist also sends `Apple ID email` when the visitor fills in that optional field, and its consent record: `Consent`, `Consent wording`, `Consent form` (form name and page address) and `Consent time` (UTC). Keep those records: Canada's anti-spam law (CASL) asks you to be able to show consent.
+- **With `FORM_ENDPOINT` set**, each form POSTs its fields as JSON to that address. It works with Formspree (`https://formspree.io/f/<id>`), Basin, Getform, or your own function (for example a Supabase Edge Function or a Cloudflare Worker). Fields sent: `form` (`consult`, `waitlist` or `android-beta`), `_subject`, `_replyto`, then one field per question (all three start with `First name` and `Last name`; the beta then sends `Play Store email` and `Contact email`). The waitlist also sends `Apple ID email` when the visitor fills in that optional field. The waitlist and the beta also send a consent record: `Consent`, `Consent wording`, `Consent form` (form name and page address) and `Consent time` (UTC). Keep those records: Canada's anti-spam law (CASL) asks you to be able to show consent.
 - **Without it**, pressing Send opens the visitor's email app with a message to allanlavell@thinkrad.net, every field filled in. The visitor presses Send there.
 
 Set it at **build time** (it is baked into the files, and it is not a secret: anyone can see a form's address):
@@ -37,7 +37,7 @@ Set it at **build time** (it is baked into the files, and it is not a secret: an
 - Locally: copy `.env.example` to `.env.local` and fill in `FORM_ENDPOINT=...`, then `npm run build`.
 - On GitHub: add a repository variable named `FORM_ENDPOINT` (see Deploy, below), then re-run the deploy.
 
-Both forms also have a hidden "Leave this empty" field (`_gotcha`) that people never see. When a robot fills it in, the form pretends to send and sends nothing. It is deliberately not named like a real field, so browser autofill leaves it empty.
+All the forms also have a hidden "Leave this empty" field (`_gotcha`) that people never see. When a robot fills it in, the form pretends to send and sends nothing. It is deliberately not named like a real field, so browser autofill leaves it empty.
 
 ## Deploy (GitHub Pages)
 
@@ -75,7 +75,7 @@ What changed for GitHub Pages, compared with a Next.js host:
 | Page layouts | `components/site/home.tsx` (home), `components/site/pages.tsx` (inner pages), `components/site/site-shell.tsx` (header, footer) |
 | Form questions and the consent wording | `lib/site/concept-forms.ts` |
 | Where forms go | `FORM_ENDPOINT` (above), and `lib/site/deliver.ts` |
-| Privacy page | `app/privacy/page.tsx` (**draft: review before launch**, then delete the "Draft" box) |
+| Privacy page | `app/privacy/page.tsx` |
 | Page titles, descriptions, canonical links | `lib/site/metadata.ts`; the site address is `SITE_URL` in `lib/site/index.ts` |
 | Old addresses that redirect | `concept.redirects` in `content/site.json` (pages written by `scripts/redirects.mjs`) |
 | Colours, spacing, type sizes | `styles/tokens.css` (the ThinkRad colours are the `[data-site="attract"]` block at the end); effects in `styles/attract.css` |

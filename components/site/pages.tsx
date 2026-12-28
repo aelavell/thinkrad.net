@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { demoImage, demoImageSrc, listWords, siteLabel, type DemoContent } from "@/lib/site";
 import { clientsPage, conceptHref, glitchImages, imageFile, videoFor, videoSrc } from "@/lib/site/attract";
-import { WaitlistForm } from "./concept-forms";
+import { AndroidBetaForm, WaitlistForm } from "./concept-forms";
 import { CrtVideo } from "./crt-video";
 import { GlitchReel } from "./glitch-reel";
 import { ClientCards, LinkedInButton, ProductCard, ProfileCard, SkyBlock, StoreLinks, Vault } from "./parts";
@@ -199,6 +199,38 @@ export function AttractSkyPage({ demo }: { demo: DemoContent }) {
           <p className="text-lead">{c.lab.text}</p>
           <WaitlistCard demo={demo} concept={c} />
         </SkyBlock>
+      </section>
+    </AttractShell>
+  );
+}
+
+/** An app's Android beta: what it is and the sign-up form, beside the app's logo. No booking band. */
+export function AttractAndroidBetaPage({ demo }: { demo: DemoContent }) {
+  const c = demo.concept;
+  const beta = c?.android_beta;
+  if (!c || !beta) return null;
+  const image = demo.services?.items.find((s) => s.title === beta.for)?.image;
+  const logo = image ? imageFile(demo, image) : null;
+  return (
+    <AttractShell demo={demo} current="android-beta">
+      <section
+        aria-labelledby="page-title"
+        className="relative mx-auto grid max-w-[75rem] gap-10 px-5 pt-24 pb-12 md:grid-cols-2 md:items-start md:gap-14 md:px-10 md:pt-32"
+      >
+        {/* Only the space above the title is the "top": the header turns solid before anything scrolls under it. */}
+        <div id="attract-top" aria-hidden="true" className="pointer-events-none absolute top-0 left-0 h-24 w-px" />
+        <div className="grid content-start gap-5">
+          <PxHeading as="h1" id="page-title" className="px-glow-magenta">
+            {beta.title}
+          </PxHeading>
+          {logo ? (
+            <img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} fetchPriority="high" decoding="async" className="aspect-[320/138] w-full rounded-md object-cover" />
+          ) : null}
+          <p className="text-lead">{beta.text}</p>
+        </div>
+        <div className="rounded-lg border border-line bg-surface p-5 md:p-8">
+          <AndroidBetaForm business={demo.business.name} contact={c.consult.deliver_to} app={beta.for} address={c.mailing_address} />
+        </div>
       </section>
     </AttractShell>
   );

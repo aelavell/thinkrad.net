@@ -21,7 +21,8 @@ export const attractPages = (demo: DemoContent) =>
 /** The pages of the site besides its home page: one per product with a `page`, then the fixed pages. */
 export function conceptPages(demo: DemoContent) {
   const services = (demo.services?.items ?? []).filter((s) => s.page).map((s) => ({ page: s.page!, title: s.title }));
-  return [...services, ...attractPages(demo)];
+  const beta = demo.concept?.android_beta;
+  return [...services, ...attractPages(demo), ...(beta ? [{ page: beta.page, title: beta.title }] : [])];
 }
 
 /** Old addresses that now live on another of its pages (page -> page). */

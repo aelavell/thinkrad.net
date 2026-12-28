@@ -19,13 +19,14 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
 }
 
 /**
- * DRAFT: review before launch. A plain-language privacy notice for the two forms and the
- * embedded Calendly and YouTube players. Check it against how the forms are really delivered
- * (FORM_ENDPOINT) and how long requests are kept, then delete the "Draft" notice below.
+ * A plain-language privacy notice for the forms and the
+ * embedded Calendly and YouTube players. Keep it in step with how the forms are really delivered
+ * (FORM_ENDPOINT) and what they ask for.
  */
 export default function PrivacyPage() {
   const name = site.business.name;
   const email = site.concept?.consult.deliver_to ?? site.email?.address ?? "";
+  const beta = site.concept?.android_beta;
   const address = site.concept?.mailing_address;
   return (
     <AttractShell demo={site} current="privacy">
@@ -35,11 +36,8 @@ export default function PrivacyPage() {
           <PxHeading as="h1" id="page-title" className="px-glow-magenta">
             Privacy
           </PxHeading>
-          <p className="rounded-md border border-magenta bg-accent-soft p-4 text-small">
-            <strong>Draft: review before launch.</strong> This page has not been checked by {name} or a lawyer yet.
-          </p>
           <p className="text-lead">
-            This page explains what {name}&apos;s two forms collect, why, and who to contact about it. {name} is run by {site.people?.[0]?.name ?? name}
+            This page explains what {name}&apos;s forms collect, why, and who to contact about it. {name} is run by {site.people?.[0]?.name ?? name}
             {site.concept?.based_in ? ` in ${site.concept.based_in}` : ""}.
           </p>
         </div>
@@ -54,14 +52,27 @@ export default function PrivacyPage() {
               <strong>{site.concept?.lab.title ?? "Waitlist"} waitlist:</strong> your first and last name, your email address, your Apple ID email if you choose to give it, and a record of your consent: that you ticked the
               box, the exact wording beside it, which form it was, and the date and time.
             </li>
+            {beta ? (
+              <li>
+                <strong>{beta.for} Android beta:</strong> your first and last name, the email address you use for the Play Store, your contact email address, and the same record of your
+                consent.
+              </li>
+            ) : null}
           </ul>
-          <p>Both forms have a hidden field that people never see, used only to catch spam robots.</p>
+          <p>The forms have a hidden field that people never see, used only to catch spam robots.</p>
         </Part>
 
         <Part id="why" title="Why">
           <p>
             Consult requests are used only to reply to you about your project. Waitlist email addresses are used only to send you news about{" "}
-            {site.concept?.lab.title ?? "the project"}, as the consent box says. An Apple ID email is used only to give you access to the Apple TestFlight alpha. {name} does not sell or share your details for anyone else&apos;s
+            {site.concept?.lab.title ?? "the project"}, as the consent box says. An Apple ID email is used only to give you access to the Apple TestFlight alpha.{" "}
+            {beta ? (
+              <>
+                For the {beta.for} Android beta, your Play Store email is used only to give you access to the beta through Google Play, and your contact email only
+                to send you news about {beta.for} for Android.{" "}
+              </>
+            ) : null}
+            {name} does not sell or share your details for anyone else&apos;s
             marketing.
           </p>
         </Part>
@@ -79,7 +90,7 @@ export default function PrivacyPage() {
 
         <Part id="choices" title="Your choices">
           <p>
-            You can unsubscribe from the waitlist at any time, using the link in any email or by writing to us. You can also ask to see, correct or
+            You can unsubscribe from the waitlist or beta emails at any time, using the link in any email or by writing to us. You can also ask to see, correct or
             delete what {name} holds about you.
           </p>
         </Part>

@@ -4,18 +4,23 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { CheckboxField, SelectField, TextareaField, TextField } from "@/components/ui/form";
 import {
+  androidBetaConsentText,
   budgetOptions,
   BUILDING_MAX,
   conceptFields as F,
   labelOf,
   OPTIONS,
+  readAndroidBeta,
   readConsult,
   readWaitlist,
   STAGES,
   TIMELINES,
+  validateAndroidBeta,
   validateConsult,
   validateWaitlist,
   waitlistConsentText,
+  type AndroidBetaErrors,
+  type AndroidBetaInput,
   type ConsultErrors,
   type ConsultInput,
   type WaitlistErrors,
@@ -312,6 +317,82 @@ export function WaitlistForm({ business, contact, project, address }: { business
       <Traps prefix="waitlist" />
       <Button type="submit" block loading={pending}>
         Join the {project} waitlist
+      </Button>
+    </form>
+  );
+}
+
+/** An app's Android beta: names, the Play Store email (it gets beta access), a contact email and an unticked consent box. */
+export function AndroidBetaForm({ business, contact, app, address }: { business: string; contact: string; app: string; address?: string }) {
+  const consentText = androidBetaConsentText(business, app, contact, address);
+  const { state, pending, onSubmit } = useSubmit<AndroidBetaInput, AndroidBetaErrors>(readAndroidBeta, validateAndroidBeta, (v) =>
+    deliver({
+      form: "android-beta",
+      to: contact,
+      subject: `${app} Android beta sign-up from ${v.firstName} ${v.lastName}`,
+      replyTo: v.email,
+      // The consent record: what was ticked, the exact wording shown, which form, and when.
+      fields: [
+        ["First name", v.firstName],
+        ["Last name", v.lastName],
+        ["Play Store email", v.playEmail],
+        ["Contact email", v.email],
+        ["Consent", "Yes (box ticked)"],
+        ["Consent wording", consentText],
+        ["Consent form", `${app} Android beta, ${location.href}`],
+        ["Consent time", new Date().toISOString()],
+      ],
+    }),
+  );
+  const { done, form } = useFocusAfter(state.status);
+
+  if (state.status === "sent") {
+    return (
+      <div role="status" className="grid gap-4">
+        <h2 ref={done} tabIndex={-1} className="px scroll-mt-28 text-small text-cyan outline-none">
+          {state.via.kind === "mailto" ? "Almost there" : "You're signed up"}
+        </h2>
+        <MailtoNote via={state.via} />
+        <p>{business} will email your contact address when there&apos;s a beta for you to try.</p>
+      </div>
+    );
+  }
+  const values = state.status === "idle" ? undefined : state.values;
+  const errors = state.status === "invalid" ? state.errors : {};
+
+  return (
+    <form ref={form} onSubmit={onSubmit} className="grid gap-5" noValidate>
+      <h2 className="px text-small text-cyan">Join the beta</h2>
+      <Problems count={Object.keys(errors).length} message={state.status === "error" ? state.message : undefined} />
+      <NameFields values={values} errors={errors} />
+      <TextField
+        label="Play Store email address"
+        name={F.playEmail}
+        type="email"
+        autoComplete="off"
+        inputMode="email"
+        required
+        maxLength={254}
+        hint="The Google account you use in the Play Store on your Android phone. We use it to give you access to the beta."
+        defaultValue={values?.playEmail}
+        error={errors.playEmail}
+      />
+      <TextField
+        label="Contact email address"
+        name={F.email}
+        type="email"
+        autoComplete="email"
+        inputMode="email"
+        required
+        maxLength={254}
+        hint="Where we'll write to you about the beta. It can be the same one."
+        defaultValue={values?.email}
+        error={errors.email}
+      />
+      <CheckboxField name={F.consent} value="yes" defaultChecked={values?.consent ?? false} label={consentText} error={errors.consent} />
+      <Traps prefix="android-beta" />
+      <Button type="submit" block loading={pending}>
+        Join the Android beta
       </Button>
     </form>
   );

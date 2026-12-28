@@ -6,7 +6,7 @@
 export type Delivery = { kind: "endpoint" } | { kind: "mailto"; href: string };
 
 export type Outgoing = {
-  /** "consult" or "waitlist" */
+  /** "consult", "waitlist" or "android-beta" */
   form: string;
   /** Where the mailto: fallback sends it. */
   to: string;

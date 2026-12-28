@@ -482,6 +482,14 @@
       "text": "Sky is a local-first command center for writing, planning, and coding. One workspace holds everything from quick notes to a full book, day-to-day tasks and code, with AI that writes and edits alongside you. That AI runs on your device, so it works offline and what you ask it stays with you. Add #tags to your Pages, turn them into tasks via #todo, add !dates - and you're off to the races. You will be able to find your ideas again. Your Pages live on your devices too, and sync between iPhone and Mac through your own iCloud Drive. No account, and no Sky servers.",
       "image": "sky-demo.webp"
     },
+    "android_beta": {
+      "page": "glitchx-android",
+      "for": "Glitch X",
+      "title": "Glitch X for Android",
+      "text": "Glitch X is coming to Android, and you can try it early. It's a boutique psychedelic photo & video filtering tool, pushing the boundaries of what's possible with glitch effects on a phone. Sign up to join the beta.",
+      "link_label": "Join the Android beta",
+      "nav_label": "GX Android"
+    },
     "vault": {
       "title": "SpaceRace",
       "year": "2014"

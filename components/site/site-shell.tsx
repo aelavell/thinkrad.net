@@ -17,12 +17,13 @@ const ROOT_ID = "attract-root";
 
 /** The frame of every page: header, main, footer, effects. */
 /** "work" is the clients page, whatever its address ("work" or "clients"). */
-export type AttractSection = "home" | "work" | "products" | "lab" | "sky" | "about" | "press";
+export type AttractSection = "home" | "work" | "products" | "lab" | "sky" | "android-beta" | "about" | "press";
 
 
 export function AttractShell({ demo, current, children }: { demo: DemoContent; current?: AttractSection | "privacy"; children: ReactNode }) {
   const name = demo.business.name;
   const logo = demoImage(demo, "logo");
+  const beta = demo.concept?.android_beta;
   const links: NavLink[] = [
     { href: conceptHref(demo), label: "Home", current: current === "home" },
     ...(
@@ -31,9 +32,14 @@ export function AttractShell({ demo, current, children }: { demo: DemoContent; c
         ["products", "Products"],
         ["lab", "Lab"],
         ["sky", "Sky"],
+        ...(beta ? [[beta.page, beta.nav_label] as const] : []),
         ["about", "About"],
       ] as const
-    ).map(([page, label]) => ({ href: conceptHref(demo, page), label, current: current === (page === "clients" ? "work" : page) })),
+    ).map(([page, label]) => ({
+      href: conceptHref(demo, page),
+      label,
+      current: current === (page === "clients" ? "work" : page === beta?.page ? "android-beta" : page),
+    })),
   ];
   const book = { href: bookHref(demo), label: "Book a consult" };
 
