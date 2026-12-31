@@ -54,7 +54,7 @@ export default function PrivacyPage() {
             </li>
             {beta ? (
               <li>
-                <strong>{beta.for} Android beta:</strong> your first and last name, the email address you use for the Play Store, your contact email address, and the same record of your
+                <strong>{beta.for} Android beta:</strong> your first and last name, the email address you use for the Play Store, your contact email address if you choose to give one, and the same record of your
                 consent.
               </li>
             ) : null}
@@ -68,8 +68,8 @@ export default function PrivacyPage() {
             {site.concept?.lab.title ?? "the project"}, as the consent box says. An Apple ID email is used only to give you access to the Apple TestFlight alpha.{" "}
             {beta ? (
               <>
-                For the {beta.for} Android beta, your Play Store email is used only to give you access to the beta through Google Play, and your contact email only
-                to send you news about {beta.for} for Android.{" "}
+                For the {beta.for} Android beta, your Play Store email is used to give you access to the beta through Google Play. News about {beta.for} for
+                Android goes to your contact email or, if you leave that empty, to your Play Store email. Neither is used for anything else.{" "}
               </>
             ) : null}
             {name} does not sell or share your details for anyone else&apos;s

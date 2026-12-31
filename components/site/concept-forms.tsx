@@ -322,7 +322,7 @@ export function WaitlistForm({ business, contact, project, address }: { business
   );
 }
 
-/** An app's Android beta: names, the Play Store email (it gets beta access), a contact email and an unticked consent box. */
+/** An app's Android beta: names, the Play Store email (it gets beta access), an optional contact email and an unticked consent box. */
 export function AndroidBetaForm({ business, contact, app, address }: { business: string; contact: string; app: string; address?: string }) {
   const consentText = androidBetaConsentText(business, app, contact, address);
   const { state, pending, onSubmit } = useSubmit<AndroidBetaInput, AndroidBetaErrors>(readAndroidBeta, validateAndroidBeta, (v) =>
@@ -330,13 +330,13 @@ export function AndroidBetaForm({ business, contact, app, address }: { business:
       form: "android-beta",
       to: contact,
       subject: `${app} Android beta sign-up from ${v.firstName} ${v.lastName}`,
-      replyTo: v.email,
+      replyTo: v.email || v.playEmail,
       // The consent record: what was ticked, the exact wording shown, which form, and when.
       fields: [
         ["First name", v.firstName],
         ["Last name", v.lastName],
         ["Play Store email", v.playEmail],
-        ["Contact email", v.email],
+        ...(v.email ? [["Contact email", v.email] as [string, string]] : []),
         ["Consent", "Yes (box ticked)"],
         ["Consent wording", consentText],
         ["Consent form", `${app} Android beta, ${location.href}`],
@@ -383,9 +383,9 @@ export function AndroidBetaForm({ business, contact, app, address }: { business:
         type="email"
         autoComplete="email"
         inputMode="email"
-        required
+        optional
         maxLength={254}
-        hint="Where we'll write to you about the beta. It can be the same one."
+        hint="Only if you'd like us to write to a different address. Otherwise we'll use your Play Store email."
         defaultValue={values?.email}
         error={errors.email}
       />

@@ -166,8 +166,8 @@ export function validateAndroidBeta(input: AndroidBetaInput): AndroidBetaErrors 
   const errors: AndroidBetaErrors = nameErrors(input);
   const playEmail = emailError(input.playEmail);
   if (playEmail) errors.playEmail = input.playEmail ? playEmail : "Enter the email address you use for the Play Store.";
-  const email = emailError(input.email);
-  if (email) errors.email = email;
+  // Optional; without it, the Play Store email is the contact address too.
+  if (input.email && emailError(input.email)) errors.email = "Enter an email address like name@example.com, or leave it empty.";
   if (!input.consent) errors.consent = "Tick the box so we can email you about the beta. Without it, we can't sign you up.";
   return errors;
 }
